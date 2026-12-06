@@ -1,29 +1,24 @@
-# Current task: RL-001-1.6 — Initial dependency lock and local smoke test
+# Current task: RL-001-1.7 — Synchronize the verified baseline locally
 
-Status: **PLANNED**. Run in the Windows local execution session, not a Cloud session.
+Status: **PLANNED**. Run in the authorised Windows Work or Codex Local workspace, not a Linux Cloud session.
 
 ## Prior evidence
 
-The maintainer's Codex Local report confirmed completion of RL-001-1.5.8 at commit 5ba364db804a6f2116363563415ced524e5c1b24: CPython 3.12.14 x64 in an isolated .venv, uv 0.13.13 installed from the official release, original system Python preserved, .venv ignored, and two Git ignore tests passed. These are reported local execution results, not independently executed by the command center. A fresh restore of the latest Cloud configuration remains unverified.
+- RL-001-1.6 local offline locked sync and smoke tests were confirmed by the execution report and private progress ledger.
+- The initial lockfile was independently verified on GitHub. Its SHA-256 is `c11edcdb09eb3982b1e87adc10fd9472bea0a026566e1a9bf711ac45507d3f3c`.
+- PR #1 was merged as `88929ba0b89970330c68a1cffeb0644019605d03`. Before merging, fresh cache-free restores on Windows 2025 and Ubuntu 24.04 passed, including exact lockfile-byte verification (Actions run 47710054207).
+- A fresh restore of the latest Codex Cloud environment configuration remains a separate unverified task.
 
 ## Task
 
-1. Confirm this is the authorised Windows checkout. Check git status and origin; if clean, update with git pull --ff-only origin main. Stop if unexpected changes or conflicts exist. Read AGENTS.md, .python-version and pyproject.toml.
-2. Locate the previously installed workspace-local uv executable (PATH was deliberately not changed). Verify its version and the existing .venv interpreter using direct paths. Confirm CPython 3.12.14 and isolation. Do not recreate the environment or change system PATH. Stop on mismatch.
-3. With required installation approval, resolve the declared dependencies from the official PyPI index using the existing uv executable and interpreter: uv lock. Use the existing managed interpreter; do not download another Python. Inspect uv.lock for unexpected sources, credentials or private paths. Do not silently substitute packages or versions on errors.
-4. Install the resolved dependencies into the existing project .venv using uv sync --locked --no-python-downloads --python <existing .venv interpreter path>. Do not modify global Python or other environments. Verify interpreter version again. If uv proposes replacing the environment, stop and report before proceeding.
-5. Check the lock using uv lock --check and dependency consistency using uv pip check --python <existing .venv interpreter path>. Record actual installed NumPy and pandas versions.
-6. Using the .venv interpreter, run a synthetic in-memory smoke test: import numpy and pandas, build a DataFrame with activity values [1, 2, 3], assert that its mean is 2.0 and numpy.sum([1, 2, 3]) equals 6. Run python -B -m unittest discover -s tests -v with the same interpreter. No real data.
-7. Report exit codes, actual versions, lockfile SHA-256, test outcomes, git status and blockers. Expected tracked change is the newly generated uv.lock only; inspect before publication. Leave it uncommitted unless the maintainer explicitly authorises a commit and push. If authorised, push only the reviewed lockfile to a dedicated branch for review, not directly to main. Do not copy the full lockfile into chat unless requested.
+1. Confirm this is the authorised Windows repository. Read AGENTS.md. Inspect current branch, HEAD, origin and working-tree status. Do not discard any local changes.
+2. The previously untracked uv.lock may still exist locally. If so, hash it and compare it with the verified remote file. If it differs, stop. Even if identical, preserve it and stop for a safe reconciliation plan if Git would overwrite it; never force checkout, reset or clean. If any other unexpected change exists, stop and report.
+3. When safe and with approved network access, fetch and fast-forward the local main to the current origin/main. If an untracked lockfile obstructs the fast-forward, report the blocker; do not remove or move it without approval.
+4. Verify uv.lock SHA-256, Git status, existing isolated Python 3.12.14 and workspace-local uv. Run the existing regression tests and dependency consistency check using the existing environment. Do not install or remove packages or modify PATH for this task.
+5. Report commands, exit codes, actual versions, revision, lockfile hash, tests and remaining blockers. Update only the private progress record supported by the evidence, if authorised.
 
 ## Acceptance criteria
 
-- Existing isolated Python 3.12.14 and default Python preserved.
-- Lock resolution and locked sync succeeded; lock check and dependency consistency passed.
-- Both synthetic assertions and existing regression tests passed.
-- Lockfile generated from real resolution; no invented package versions or results.
-- Report SUCCESS for local execution only when checks pass. Cross-platform reproducibility, remote publication of the lockfile and latest Cloud restore remain separate checks.
+Local main is safely synchronized, the committed lockfile matches the verified SHA-256, the existing virtual environment remains intact, and the checks pass. If any condition is blocked, report partial progress accurately.
 
-## Scope limits
-
-Only NumPy and pandas are direct dependencies at this stage. No JupyterLab, GPU framework, real data download, scientific claims or large-scale benchmarks. Introduce additional tools when required by the next learning stage.
+Do not download participant data, commit/push new changes, modify the Cloud configuration, or claim scientific results. The next educational stage is a beginner-level independent Python/Pandas exercise, not further infrastructure expansion.
