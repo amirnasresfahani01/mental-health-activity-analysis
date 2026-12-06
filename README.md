@@ -71,7 +71,21 @@ docs/           Research protocol and technical documentation
 results/        Reviewed, non-sensitive outputs
 ```
 
-A reproducible environment, pinned dependencies, setup instructions and automated tests will be added after the initial environment has been verified. Local and cloud execution are planned. No runnable pipeline is available yet.
+The initial environment is locked to CPython 3.12.14 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The latest Codex Cloud configuration restoration remains unverified. No runnable research pipeline is available yet.
+
+### Initial setup
+
+From a clean checkout, using the official uv distribution (0.13.13 for the verified baseline):
+
+```sh
+uv python install 3.12.14
+uv lock --check
+uv sync --locked --python 3.12.14 --no-python-downloads
+uv pip check
+uv run --no-sync python -B -m unittest discover -s tests -v
+```
+
+For an existing environment, inspect it first and preserve any local work. Do not regenerate the lockfile or replace the system Python. These commands are infrastructure checks, not scientific analyses. See [data provenance](data/README.md) before obtaining the dataset.
 
 ## Privacy and research integrity
 
