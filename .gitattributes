@@ -1,0 +1,2 @@
+# Preserve reproducible lockfile bytes across operating systems.
+uv.lock text eol=lf
