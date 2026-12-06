@@ -1,0 +1,54 @@
+name: Locked environment restore
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: locked-restore-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fresh-install:
+    name: Fresh install (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      UV_DEFAULT_INDEX: https://pypi.org/simple
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Install exact managed Python
+        run: uv python install 3.12.14
+      - name: Verify and restore locked dependencies without cache
+        run: |
+          uv --version
+          uv lock --check --no-cache
+          uv sync --locked --no-cache --python 3.12.14 --no-python-downloads
+          uv pip check
+      - name: Verify runtime and synthetic calculations
+        run: |
+          uv run --no-sync python -VV
+          uv run --no-sync python -c "import sys, hashlib, pathlib, numpy as np, pandas as pd; assert sys.version_info[:3] == (3,12,14); assert sys.prefix != sys.base_prefix; assert np.__version__ == '2.5.5'; assert pd.__version__ == '3.1.2'; assert pd.DataFrame({'activity':[1,2,3]}).activity.mean() == 2.0; assert np.sum([1,2,3]) == 6; print('NumPy', np.__version__, 'pandas', pd.__version__); print('Lock SHA-256:', hashlib.sha256(pathlib.Path('uv.lock').read_bytes()).hexdigest()); print('Synthetic checks passed')"
+          uv run --no-sync python -B -m unittest discover -s tests -v
+      - name: Verify lockfile bytes match committed blob
+        run: uv run --no-sync python -c "import pathlib, subprocess; actual = pathlib.Path('uv.lock').read_bytes(); expected = subprocess.check_output(['git', 'cat-file', 'blob', 'HEAD:uv.lock']); assert actual == expected, 'Lockfile checkout differs from committed bytes'; print('Lockfile bytes match committed blob')"
+      - name: Confirm no tracked files changed
+        run: git diff --exit-code
