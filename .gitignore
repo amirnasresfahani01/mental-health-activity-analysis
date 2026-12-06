@@ -221,3 +221,37 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Research data: keep datasets outside version control.
+/data/*
+!/data/README.md
+!/data/.gitkeep
+/private/
+
+# Generated research and performance artifacts
+/results/generated/
+/benchmarks/output/
+/experiments/runs/
+/mlruns/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.feather
+*.csv
+*.tsv
+*.xlsx
+*.pkl
+*.joblib
+
+# Credentials and machine-specific settings
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+.vscode/
+.DS_Store
+Thumbs.db
