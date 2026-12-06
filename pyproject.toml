@@ -1,0 +1,13 @@
+[project]
+name = "mental-health-activity-analysis"
+version = "0.1.0"
+description = "Reproducible research on motor activity and mental health"
+readme = "README.md"
+requires-python = "==3.12.14"
+dependencies = [
+    "numpy",
+    "pandas",
+]
+
+[tool.uv]
+package = false
