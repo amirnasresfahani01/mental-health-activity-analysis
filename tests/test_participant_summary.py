@@ -2,7 +2,9 @@ import io
 import unittest
 from datetime import datetime, timedelta
 from src.activity_csv import CSVValidationError
-from src.participant_summary import summarize_participant, summarize_group
+from src.participant_summary import (
+    summarize_coverage_sensitivity, summarize_group, summarize_participant,
+)
 
 
 def recording(days):
@@ -72,6 +74,41 @@ class ParticipantTests(unittest.TestCase):
         for value in (0, -1, True, 1.5):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 summarize_participant(recording([]), minimum_complete_days=value)
+
+    def test_coverage_sensitivity_excludes_both_partial_boundaries(self):
+        days = [(0, 1300, 90), (1, 1440, 20), (2, 1296, 0), (3, 1300, 90)]
+        strict = summarize_participant(recording(days))
+        relaxed = summarize_coverage_sensitivity(recording(days))
+        self.assertEqual((strict.included_minutes, strict.mean_activity), (1440, 20))
+        self.assertEqual((relaxed.complete_days, relaxed.incomplete_days), (1, 3))
+        self.assertEqual(relaxed.included_minutes, 2736)
+        self.assertAlmostEqual(relaxed.mean_activity, 28800 / 2736)
+        self.assertAlmostEqual(relaxed.zero_fraction, 1296 / 2736)
+
+    def test_below_threshold_and_late_invalid_row_are_handled(self):
+        days = [(0, 1, 10), (1, 1295, 50), (3, 1440, 10)]
+        coverage = summarize_coverage_sensitivity(recording(days), minimum_eligible_days=2)
+        self.assertEqual((coverage.absent_calendar_days, coverage.included_minutes), (1, 1440))
+        self.assertIsNone(coverage.mean_activity)
+        stream = recording(days)
+        stream.seek(0, 2)
+        stream.write("invalid,invalid,0\n")
+        stream.seek(0)
+        with self.assertRaises(CSVValidationError):
+            summarize_coverage_sensitivity(stream)
+
+    def test_coverage_sensitivity_validates_thresholds_and_empty_recording(self):
+        for kwargs in ({"minimum_day_minutes": 1441}, {"minimum_day_minutes": True},
+                       {"minimum_eligible_days": 0}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                summarize_coverage_sensitivity(recording([]), **kwargs)
+        with self.assertRaises(CSVValidationError):
+            summarize_coverage_sensitivity(recording([]))
+
+    def test_complete_boundaries_and_partial_day_can_meet_eligible_day_minimum(self):
+        days = [(0, 1440, 4), (1, 1296, 4), (2, 1440, 4)]
+        summary = summarize_coverage_sensitivity(recording(days), minimum_eligible_days=3)
+        self.assertEqual((summary.included_minutes, summary.mean_activity), (4176, 4))
 
     def test_equal_participant_weighting(self):
         a = summarize_participant(recording([(0, 1440, 10)]))

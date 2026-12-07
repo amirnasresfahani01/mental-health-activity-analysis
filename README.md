@@ -96,6 +96,7 @@ From the repository root, after restoring the environment:
 ```sh
 uv run --no-sync python -B -m unittest discover -s tests -v
 uv run --no-sync python -B -m examples.synthetic_comparison
+uv run --no-sync python -B -m examples.synthetic_coverage
 ```
 
 The example generates 24 synthetic recordings (60,480 minute observations), validates the provisional CSV schema and compares 12 synthetic participants per group. The deliberately constructed mean difference is -20 activity units. These are engineering checks, not findings about depression. The test suite includes synthetic analysis and archive safety fixtures in addition to repository ignore-rule tests. Check the Actions status for the current revision rather than assuming it passed.
@@ -106,6 +107,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [CSV validation](docs/activity_csv.md)
 - [Local-only archive preflight](docs/data_preflight.md)
 - [Participant-level aggregation](docs/participant_summary.md)
+- [Draft recording and analysis contract](docs/analysis_contract.md)
 - [Exploratory group comparison](docs/group_comparison.md)
 - [Synthetic performance measurements](docs/benchmarks.md)
 - [Next task](docs/NEXT_TASK.md)
