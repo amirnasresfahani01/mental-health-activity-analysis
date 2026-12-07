@@ -50,6 +50,23 @@ The analysis rules were recorded before computing group outcomes. The
 for inspection. The source archive and private analysis outputs remain in
 local storage.
 
+## Reproduce the aggregate results
+
+Run from the repository root with the locked environment and the verified
+Zenodo ZIP in approved local storage outside the checkout:
+
+    uv run --no-sync python -B -m src.reproduce_depresjon --archive "<approved-local-archive-path>"
+
+The command checks the exact archive SHA-256, validates metadata linkage and
+recording fields, and emits cohort-level summaries. It reads the ZIP without
+extracting files. Keep any redirected output in approved local storage.
+
+An independent pandas and NumPy implementation matched the published
+recording counts and coverage exactly. Means, standard deviations, contrasts,
+standardized effects, and bootstrap bounds agreed within an absolute tolerance
+of 1e-10 across all three rules. Public CI tests the implementation with
+synthetic inputs.
+
 ## Interpretation and limitations
 
 The comparison is unadjusted and describes this dataset. Differences in wear,
