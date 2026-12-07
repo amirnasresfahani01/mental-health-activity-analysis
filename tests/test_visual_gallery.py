@@ -16,3 +16,12 @@ class VisualGalleryTests(unittest.TestCase):
             self.assertAlmostEqual(r["amplitude"]["relative_amplitude"], ra)
             self.assertAlmostEqual(r["stability"]["interdaily_stability"], 1)
             self.assertAlmostEqual(r["stability"]["intradaily_variability"], iv)
+
+    def test_committed_svg_matches_python_generator(self):
+        from pathlib import Path
+        from xml.etree import ElementTree
+        from examples.generate_visual_reports import render
+        path = Path(__file__).resolve().parents[1] / "docs/assets/synthetic-activity-profiles.svg"
+        svg = render()
+        ElementTree.fromstring(svg)
+        self.assertEqual(path.read_text(encoding="utf-8"), svg)
