@@ -49,7 +49,7 @@ Scientific analysis and engineering benchmarks are separate activities.
 
 | Target workload | Status |
 | --- | --- |
-| Original Depresjon dataset | Planned |
+| Original Depresjon dataset | Exploratory aggregate report available; full reusable real-data pipeline remains planned |
 | 1 million records | Synthetic integer stream and CSV benchmark measured |
 | 10 million records | Synthetic integer stream benchmark measured |
 | 100 million records | Proposed stretch target, subject to available resources |
