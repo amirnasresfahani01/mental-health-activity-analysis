@@ -2,7 +2,9 @@
 
 A research-oriented project on physical activity and mental health, designed for reproducible scientific analysis and scalable data engineering.
 
-**Status: early development.** The research protocol, data pipeline and performance benchmarks are planned. No scientific findings, trained models or scalability measurements are reported yet.
+**Status: synthetic research prototype.** A runnable Python baseline implements streaming activity summaries, CSV quality validation, participant-level aggregation and exploratory group comparisons. No human recordings have been acquired or analyzed; no clinical findings or trained models are reported.
+
+[![Repository checks](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml) [![Locked environment restore](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml)
 
 ## Research question
 
@@ -27,7 +29,7 @@ Raw participant-level data must not be committed to this public repository. Down
 
 Repeated observations within one participant are not independent. Zero recorded activity is not automatically equivalent to sleep. Any later predictive modelling must use participant-aware splitting and training-only preprocessing.
 
-## Engineering architecture (planned)
+## Engineering architecture
 
 ```text
 Source files
@@ -39,7 +41,7 @@ Source files
     -> reviewed figures and reports
 ```
 
-The initial implementation will use Python and a small, testable baseline. Efficient columnar storage (Parquet) and SQL-based or lazy processing (e.g. DuckDB or Polars) will be evaluated as needed. Distributed processing with Apache Spark is an optional extension, justified by measured workload requirements rather than record count alone.
+The initial implementation uses Python's standard library for a small, testable streaming baseline. The source-to-comparison path is runnable on synthetic recordings; partitioned storage and real-data feature extraction remain planned. Efficient columnar storage (Parquet) and SQL-based or lazy processing (e.g. DuckDB or Polars) will be evaluated as needed. Distributed processing with Apache Spark is an optional extension, justified by measured workload requirements rather than record count alone.
 
 ## Scalability and benchmarking
 
@@ -48,17 +50,17 @@ Scientific analysis and engineering benchmarks are separate activities.
 | Target workload | Status |
 | --- | --- |
 | Original Depresjon dataset | Planned |
-| 1 million records | Planned |
-| 10 million records | Planned |
+| 1 million records | Synthetic integer stream and CSV benchmark measured |
+| 10 million records | Synthetic integer stream benchmark measured |
 | 100 million records | Proposed stretch target, subject to available resources |
 
 Benchmarks may use explicitly labelled synthetic data or suitable licensed real datasets. Synthetic observations are not evidence about human mental health.
 
-Benchmark reports will record dataset size and schema, environment and hardware, code revision, elapsed time, throughput, peak memory, storage usage, correctness checks and applicable compute cost. No performance target is claimed as achieved before measurement.
+Benchmark reports will record dataset size and schema, environment and hardware, code revision, elapsed time, throughput, peak memory, storage usage, correctness checks and applicable compute cost. No performance target is claimed as achieved before measurement. See [reviewed synthetic benchmark summary](docs/benchmarks.md) for historical measurements, source fingerprints and limitations. CSV performance must be remeasured after parser refactoring.
 
 ## Reproducibility and repository layout
 
-The following layout is proposed; directories and dependencies will be added when their implementation is ready.
+Current implementation: `src/`, `tests/`, `examples/`, `benchmarks/`, `data/` and `docs/`. Other directories below are planned; no human data or private outputs belong in Git.
 
 ```text
 src/            Reusable data processing and analysis code
@@ -71,7 +73,7 @@ docs/           Research protocol and technical documentation
 results/        Reviewed, non-sensitive outputs
 ```
 
-The initial environment is locked to CPython 3.12.14 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The latest Codex Cloud configuration restoration remains unverified. No runnable research pipeline is available yet.
+The initial environment is locked to CPython 3.12.14 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The latest Codex Cloud configuration restoration remains unverified. The synthetic prototype uses only the standard library; NumPy and pandas remain locked for later work.
 
 ### Initial setup
 
@@ -87,13 +89,33 @@ uv run --no-sync python -B -m unittest discover -s tests -v
 
 For an existing environment, inspect it first and preserve any local work. Do not regenerate the lockfile or replace the system Python. These commands are infrastructure checks, not scientific analyses. See [data provenance](data/README.md) before obtaining the dataset.
 
+### Run the synthetic prototype
+
+From the repository root, after restoring the environment:
+
+```sh
+uv run --no-sync python -B -m unittest discover -s tests -v
+uv run --no-sync python -B -m examples.synthetic_comparison
+```
+
+The example generates 24 synthetic recordings (60,480 minute observations), validates the provisional CSV schema and compares 12 synthetic participants per group. The deliberately constructed mean difference is -20 activity units. These are engineering checks, not findings about depression. The candidate suite has 50 synthetic tests in addition to the two repository ignore-rule tests. Check the Actions status for the current revision rather than assuming it passed.
+
+### Technical documentation
+
+- [Activity summary](docs/activity_summary.md)
+- [CSV validation](docs/activity_csv.md)
+- [Participant-level aggregation](docs/participant_summary.md)
+- [Exploratory group comparison](docs/group_comparison.md)
+- [Synthetic performance measurements](docs/benchmarks.md)
+- [Next task](docs/NEXT_TASK.md)
+
 ## Privacy and research integrity
 
 - Keep credentials, raw human data and sensitive research artifacts out of Git history.
 - Review notebooks, logs and outputs before publication; ignore rules alone do not guarantee privacy.
 - Report actual results, including unsuccessful experiments and limitations.
 - Clearly distinguish planned work from verified findings and engineering tests.
-- Document AI-assisted contributions and independently review generated code and scientific claims.
+- The prototype implementation, tests and technical documentation were produced with AI assistance under maintainer direction. Automated validation does not establish independent programming proficiency. Review code and scientific claims before research use.
 
 ## Licence and citation
 

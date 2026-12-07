@@ -10,7 +10,7 @@
 ## Security and change control
 - Treat the repository as public. Never commit credentials, private paths, personal records, raw human data, participant-level derivatives, or unreviewed logs/notebook outputs. Ignore rules are not a security guarantee.
 - Work only in the authorised project directory and required user-level tool directories. Avoid inspecting unrelated files. No administrator privileges, destructive operations, account/permission changes, new paid resources, or external disclosure without explicit approval.
-- Read git status and the current task before changes. Preserve existing work; if updates conflict or the tree is dirty, stop and report rather than reset or overwrite. Do not force-push. Do not commit, push or publish unless explicitly authorised for that task.
+- Read git status and the current task before changes. Preserve existing work; if updates conflict or the tree is dirty, stop and report rather than reset or overwrite. Do not force-push. The maintainer explicitly authorises ongoing development, commits, pushes and merging reviewed non-confidential code, tests and technical documentation in this research repository after relevant CI succeeds. Work on a separate branch and review the diff before merge; no human data, private information, scientific manuscripts, account changes or permissions changes are covered by this standing authorisation. Other external disclosures require separate explicit approval.
 - Use official installation sources. Obtain approval for new software installations when required by the host or task; do not bypass restrictions. Do not change global Python, system PATH or unrelated environments.
 
 ## Engineering
