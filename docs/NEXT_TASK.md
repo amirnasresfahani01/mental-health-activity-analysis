@@ -3,6 +3,8 @@
 The published aggregate comparison has been reproduced independently using
 the same verified archive. See the [reproduction instructions](depresjon-aggregate-report.md#reproduce-the-aggregate-results).
 
+Review the [draft covariate and diagnosis feasibility protocol](covariate-feasibility-protocol.md). It is not frozen and contains no adjusted findings.
+
 Before fitting an adjusted model, verify each candidate variable’s coding and
 whether it has the same meaning and availability in both cohorts. Document the
 estimand, covariate choices, missing-data policy, and model checks before
