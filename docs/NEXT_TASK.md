@@ -1,5 +1,11 @@
-# Next task — Review the recording and analysis contract
+# Next task — Review and freeze the recording contract
 
-Review the device clock and wear-status assumptions and predefine day eligibility and sensitivity rules before inspecting group outcomes. Use the participant as the unit of analysis and retain observed zeros separately from missing minutes. See [the preflight](data_preflight.md) and [coverage policy](participant_summary.md).
+Review the [draft analysis contract](analysis_contract.md) before inspecting
+human-data group outcomes. Resolve or document the uncertainty around the
+device clock, DST and wear flags. Review the day coverage and participant
+eligibility rules using private, outcome-blind summaries. Record the chosen
+handling for clock-change days and freeze the primary and sensitivity rules.
 
-The public repository demonstrates the pipeline with synthetic data. Keep human data, participant-level derivatives and private review logs in approved local storage.
+The public repository demonstrates both coverage policies with synthetic data.
+Keep human data, participant-level derivatives and private review logs in
+approved local storage.

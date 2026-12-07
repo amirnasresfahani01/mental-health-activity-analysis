@@ -42,22 +42,54 @@ def summarize_participant(
     """
     if type(minimum_complete_days) is not int or minimum_complete_days < 1:
         raise ValueError("minimum_complete_days must be a positive integer")
+    return _summarize(stream, MINUTES_PER_DAY, minimum_complete_days)
+
+
+def summarize_coverage_sensitivity(
+    stream: TextIO, *, minimum_day_minutes: int = 1296, minimum_eligible_days: int = 1
+) -> ParticipantSummary:
+    """Include partial interior days meeting an observed-minute threshold.
+
+    Complete boundary days remain eligible. Only observed minutes contribute,
+    and naive timestamps are interpreted exactly as in the strict policy.
+    """
+    if type(minimum_day_minutes) is not int or not 1 <= minimum_day_minutes <= MINUTES_PER_DAY:
+        raise ValueError("minimum_day_minutes must be an integer from 1 to 1440")
+    if type(minimum_eligible_days) is not int or minimum_eligible_days < 1:
+        raise ValueError("minimum_eligible_days must be a positive integer")
+    return _summarize(stream, minimum_day_minutes, minimum_eligible_days)
+
+
+def _summarize(
+    stream: TextIO, minimum_day_minutes: int, minimum_eligible_days: int
+) -> ParticipantSummary:
     observed_days = complete_days = observed_minutes = 0
-    absent_days = included_total = included_zeros = 0
+    absent_days = included_days = included_minutes = included_total = included_zeros = 0
     previous_day = None
+    pending_partial = None
     for day, rows in groupby(iter_observations(stream), key=lambda row: row[0].date()):
         stats = summarize_activity(value for _, value in rows)
         observed_days += 1
         observed_minutes += stats.count
         if previous_day is not None:
             absent_days += (day - previous_day).days - 1
-        previous_day = day
+        if pending_partial is not None:
+            # A later observed date proves this partial day was not the final boundary.
+            included_days += 1
+            included_minutes += pending_partial.count
+            included_total += pending_partial.total
+            included_zeros += pending_partial.zero_count
+        pending_partial = None
         if stats.count == MINUTES_PER_DAY:
             complete_days += 1
+            included_days += 1
+            included_minutes += stats.count
             included_total += stats.total
             included_zeros += stats.zero_count
-    included_minutes = complete_days * MINUTES_PER_DAY
-    eligible = complete_days >= minimum_complete_days
+        elif previous_day is not None and stats.count >= minimum_day_minutes:
+            pending_partial = stats
+        previous_day = day
+    eligible = included_days >= minimum_eligible_days
     return ParticipantSummary(
         observed_days, absent_days, complete_days, observed_days - complete_days,
         observed_minutes, included_minutes,
