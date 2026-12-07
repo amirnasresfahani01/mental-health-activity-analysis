@@ -2,7 +2,7 @@
 
 A research-oriented project on physical activity and mental health, designed for reproducible scientific analysis and scalable data engineering.
 
-**Status: synthetic research prototype.** A runnable Python baseline implements streaming activity summaries, CSV quality validation, participant-level aggregation and exploratory group comparisons. No human recordings have been acquired or analyzed; no clinical findings or trained models are reported.
+**Status: synthetic research prototype.** A runnable Python baseline implements streaming activity summaries, CSV quality validation, participant-level aggregation and exploratory group comparisons. Public examples and CI use synthetic recordings. No human-data group outcomes, clinical findings or trained models are reported.
 
 [![Repository checks](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml) [![Locked environment restore](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml)
 
@@ -14,9 +14,9 @@ This project investigates group-level associations using actigraphy data. It is 
 
 ## Data
 
-The initial dataset is [Depresjon](https://datasets.simula.no/depresjon/). The original source, dataset version, access conditions, licence, citation and file checksums will be documented before analysis. The data have not yet been verified locally.
+The initial dataset is [Depresjon](https://datasets.simula.no/depresjon/). The [versioned Zenodo record](https://doi.org/10.5281/zenodo.1219550) publishes the archive and its checksum. See [data provenance](data/README.md) for the exact artifact and local handling requirements.
 
-Raw participant-level data must not be committed to this public repository. Download instructions and a data dictionary will be provided after the source and usage conditions have been checked. No attempt will be made to identify participants.
+Raw participant-level data must not be committed to this public repository. Dataset acquisition and validation follow the local-only preflight documented in this repository. No attempt will be made to identify participants.
 
 ## Proposed scientific workflow
 
