@@ -73,7 +73,7 @@ docs/           Research protocol and technical documentation
 results/        Reviewed, non-sensitive outputs
 ```
 
-The initial environment is locked to CPython 3.12.14 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The latest Codex Cloud configuration restoration remains unverified. The synthetic prototype uses only the standard library; NumPy and pandas remain locked for later work.
+The initial environment is locked to CPython 3.12.14 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The latest Codex Cloud configuration restoration remains unverified. The streaming baseline uses the standard library; independent reproduction and the synthetic regression prototypes use the locked NumPy and pandas environment.
 
 ### Initial setup
 
@@ -100,6 +100,12 @@ uv run --no-sync python -B -m examples.synthetic_coverage
 ```
 
 The example generates 24 synthetic recordings (60,480 minute observations), validates the provisional CSV schema and compares 12 synthetic participants per group. The deliberately constructed mean difference is -20 activity units. These are engineering checks, not findings about depression. The test suite includes synthetic analysis and archive safety fixtures in addition to repository ignore-rule tests. Check the Actions status for the current revision rather than assuming it passed.
+
+### Visual results
+
+[Explore the visual research gallery](docs/visual-gallery.md), including the published aggregate contrast and clearly labelled synthetic activity-feature examples.
+
+![Synthetic activity feature comparison](docs/assets/synthetic-activity-profiles.svg)
 
 ### Technical documentation
 
