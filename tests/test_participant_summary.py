@@ -53,6 +53,26 @@ class ParticipantTests(unittest.TestCase):
         with self.assertRaises(CSVValidationError):
             summarize_participant(stream)
 
+    def test_minimum_complete_days_retains_coverage_and_excludes_from_group(self):
+        summary = summarize_participant(
+            recording([(0, 1440, 20), (1, 120, 80)]), minimum_complete_days=2
+        )
+        self.assertEqual((summary.complete_days, summary.included_minutes), (1, 1440))
+        self.assertIsNone(summary.mean_activity)
+        self.assertIsNone(summary.zero_fraction)
+        self.assertEqual(summarize_group([("synthetic-a", summary)]).participants_excluded, 1)
+
+    def test_exact_minimum_complete_days_is_eligible(self):
+        summary = summarize_participant(
+            recording([(0, 1440, 0), (1, 1440, 40)]), minimum_complete_days=2
+        )
+        self.assertEqual((summary.mean_activity, summary.zero_fraction), (20, 0.5))
+
+    def test_minimum_complete_days_must_be_a_positive_integer(self):
+        for value in (0, -1, True, 1.5):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                summarize_participant(recording([]), minimum_complete_days=value)
+
     def test_equal_participant_weighting(self):
         a = summarize_participant(recording([(0, 1440, 10)]))
         b = summarize_participant(recording([(0, 1440, 90), (1, 1440, 90), (2, 1440, 90)]))

@@ -1,6 +1,6 @@
 # Local-only acquisition and archive preflight
 
-The publisher documentation was verified on 2026-12-07 via its official GitHub source (blob 86f20bf019eae02eb8046a718c2f77d0df3eea1c). The linked original archive is https://datasets.simula.no/downloads/depresjon.zip (advertised 5.39 MB). The primary Zenodo record and DataCite API could not be opened; OpenAIRE reports CC BY-NC and research/education conditions. This does not resolve the primary record version, checksum or any additional conditions. No human archive has been downloaded by this project.
+Use the versioned [Zenodo record](https://doi.org/10.5281/zenodo.1219550) and its official file link. The published file details and access conditions are recorded in [data provenance](../data/README.md).
 
 ## Gate before acquisition
 
@@ -10,7 +10,7 @@ Confirm exact primary terms, version and permitted storage/processing, including
 
 From the repository root, with the approved local archive available:
 
-    uv run --no-sync python -B -m src.archive_inventory data/raw/depresjon.zip
+    uv run --no-sync python -B -m src.archive_inventory "<approved-local-archive-path>"
 
 Optionally supply --expected-sha256 with a verified publisher SHA-256, not a guessed value. The command checks portable member paths, duplicates and case collisions, file-directory conflicts, special members, encryption, size caps and CRCs without extracting files. It reports aggregate counts and a digest only. Keep real output private until reviewed. The expected documented layout is 23 condition CSVs, 32 control CSVs and one scores CSV; inventory counts are not proof of cohort membership. The 64 MiB archive, 512 MiB expanded and 512 member caps are provisional safety defaults, not dataset specifications. Unexpected archives require review, never automatic extraction. This is not a hardened sandbox for hostile archives.
 
