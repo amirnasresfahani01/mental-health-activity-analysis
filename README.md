@@ -2,7 +2,7 @@
 
 A research-oriented project on physical activity and mental health, designed for reproducible scientific analysis and scalable data engineering.
 
-**Status: synthetic research prototype.** A runnable Python baseline implements streaming activity summaries, CSV quality validation, participant-level aggregation and exploratory group comparisons. Public examples and CI use synthetic recordings. No human-data group outcomes, clinical findings or trained models are reported.
+**Status: research prototype with an exploratory dataset report.** The Python pipeline validates streaming CSV records and builds participant-level summaries. Public examples and CI use synthetic recordings. See the [Depresjon aggregate report](docs/depresjon-aggregate-report.md) for the observed group comparison, sensitivity checks, and limitations.
 
 [![Repository checks](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml) [![Locked environment restore](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml)
 
@@ -108,6 +108,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Local-only archive preflight](docs/data_preflight.md)
 - [Participant-level aggregation](docs/participant_summary.md)
 - [Draft recording and analysis contract](docs/analysis_contract.md)
+- [Depresjon aggregate report](docs/depresjon-aggregate-report.md)
 - [Exploratory group comparison](docs/group_comparison.md)
 - [Synthetic performance measurements](docs/benchmarks.md)
 - [Next task](docs/NEXT_TASK.md)
