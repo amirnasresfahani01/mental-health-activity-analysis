@@ -1,6 +1,6 @@
 # Depresjon dataset: provenance and access
 
-Status: **official publisher documentation retrieved; original archive not downloaded or validated** (2026-12-07).
+The versioned Zenodo record is the acquisition source for this project.
 
 ## Sources
 
@@ -10,7 +10,7 @@ Status: **official publisher documentation retrieved; original archive not downl
 - OpenAIRE record: https://explore.openaire.eu/search/dataset?pid=10.5281%2Fzenodo.1219549
 - Dataset paper: Garcia-Ceja, E., Riegler, M., Jakobsen, P., Torresen, J., Nordgreen, T., Oedegaard, K. J., & Fasmer, O. B. (2018). Depresjon: A Motor Activity Database of Depression Episodes in Unipolar and Bipolar Patients. Proceedings of the 9th ACM Multimedia Systems Conference. https://doi.org/10.1145/3204949.3208125
 
-The publisher's official source [datasets/depresjon.md](https://github.com/simula/datasets.simula.no/blob/main/datasets/depresjon.md) was retrieved directly (Git blob 86f20bf019eae02eb8046a718c2f77d0df3eea1c). It identifies https://datasets.simula.no/downloads/depresjon.zip, advertised as 5.39 MB. Direct Zenodo and DataCite API access failed. The primary record version, publisher checksum and exact conditions remain unverified. See [local-only preflight](../docs/data_preflight.md).
+The [Zenodo record](https://zenodo.org/records/1219550) publishes `depresjon-dataset.zip` at 4,266,305 bytes with MD5 `6c96ed5ec92ef551b2db1c7f1276809d` and licence CC BY-NC 4.0. Use the record's file link and match the published byte count and checksum. The legacy Simula download is listed separately and its bytes are not assumed to be interchangeable. See [local-only preflight](../docs/data_preflight.md).
 
 ## Reported usage conditions
 
@@ -18,7 +18,7 @@ The NLM catalog lists CC BY-NC 4.0. The catalog and OpenAIRE reproduce research/
 
 ## Expected dataset structure (publisher documentation, not observed files)
 
-The publisher reports 23 participants experiencing unipolar or bipolar depression and 32 controls, with wrist actigraphy aggregated into minute-level activity counts. The archive is named depresjon.zip on the publisher page.
+The publisher reports 23 participants experiencing unipolar or bipolar depression and 32 controls, with wrist actigraphy aggregated into minute-level activity counts. The legacy Simula page labels its download `depresjon.zip`.
 
 | Expected item | Meaning |
 | --- | --- |
@@ -34,10 +34,10 @@ The publisher describes additional metadata including number, days, gender, age,
 ## Acquisition checklist (pending)
 
 1. Confirm the primary repository record, exact version, licence and download link. Record source URL, date, archive size and publisher checksum if available.
-2. Keep the original archive in ignored local data/raw/ storage. Compute SHA-256 and compare publisher checksum using the corresponding algorithm if provided. Do not upload the archive to GitHub or an unapproved cloud service.
-3. Inspect archive members for unsafe paths before extraction. Extract into a separate ignored directory without overwriting existing files.
+2. Keep the original archive in approved encrypted, access-restricted local storage outside the checkout. Compute SHA-256 and compare publisher checksum using the corresponding algorithm if provided. Do not upload the archive to GitHub or an unapproved cloud service.
+3. Inspect archive members for unsafe paths before extraction. After reviewing the inventory, extract only if needed into a separate approved encrypted local directory outside the checkout, without overwriting existing files.
 4. Inventory files and reconcile participant counts and identifiers against the documented cohort. Record actual row counts, date ranges, duplicates, timestamp spacing, missingness and recording coverage. Do not publish participant-level inventories.
 5. Freeze preprocessing and inclusion rules before comparing groups. Use the participant as the independent unit of analysis. Distinguish zero activity from missing observations; neither is automatically sleep.
 6. Maintain a private provenance record and publish only reviewed non-sensitive aggregate documentation.
 
-No archive checksum, row count, actual schema, analysis result, or ethics approval is claimed at this stage.
+Public examples and CI use synthetic fixtures. This page documents publisher metadata and the acquisition procedure.

@@ -27,14 +27,21 @@ class ParticipantSummary:
     zero_fraction: float | None
 
 
-def summarize_participant(stream: TextIO) -> ParticipantSummary:
+def summarize_participant(
+    stream: TextIO, *, minimum_complete_days: int = 1
+) -> ParticipantSummary:
     """Fully validate a recording and include only 1440-observation days.
+
+    A recording below the minimum retains coverage counts but has no mean or
+    zero fraction. The minimum defaults to one complete day.
 
     Missing entire calendar days are reported separately, not imputed. Calendar
     dates are naive: the policy must be reviewed for DST and device clock rules
     before real analysis. Unique, sorted, minute-aligned observations are
     guaranteed by the upstream iterator, so count 1440 implies a complete day.
     """
+    if type(minimum_complete_days) is not int or minimum_complete_days < 1:
+        raise ValueError("minimum_complete_days must be a positive integer")
     observed_days = complete_days = observed_minutes = 0
     absent_days = included_total = included_zeros = 0
     previous_day = None
@@ -50,11 +57,12 @@ def summarize_participant(stream: TextIO) -> ParticipantSummary:
             included_total += stats.total
             included_zeros += stats.zero_count
     included_minutes = complete_days * MINUTES_PER_DAY
+    eligible = complete_days >= minimum_complete_days
     return ParticipantSummary(
         observed_days, absent_days, complete_days, observed_days - complete_days,
         observed_minutes, included_minutes,
-        included_total / included_minutes if included_minutes else None,
-        included_zeros / included_minutes if included_minutes else None,
+        included_total / included_minutes if eligible else None,
+        included_zeros / included_minutes if eligible else None,
     )
 
 
