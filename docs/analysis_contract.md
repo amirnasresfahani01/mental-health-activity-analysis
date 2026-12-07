@@ -1,7 +1,7 @@
 # Draft recording and analysis contract
 
 Review this draft and freeze the decisions before computing real group outcomes.
-The rules below are implemented for synthetic verification.
+The table describes the candidate rules. The locked procedure and observed results are summarized in the [aggregate report](depresjon-aggregate-report.md).
 
 | Rule | Eligible dates | Recording eligibility |
 | --- | --- | --- |

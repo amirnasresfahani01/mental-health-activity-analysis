@@ -1,10 +1,18 @@
-# Next task — Audit the aggregate analysis
+# Next task — Review covariates and diagnosis-specific feasibility
 
-Review the published [Depresjon aggregate report](depresjon-aggregate-report.md)
-against the frozen local protocol. Prioritize independent reproduction and
-review of the device clock, wear uncertainty, and potential confounding.
-The current comparison pools the condition cohort. Any diagnosis-specific
-analysis requires separately defined eligibility and reporting rules.
+The published aggregate comparison has been reproduced independently using
+the same verified archive. See the [reproduction instructions](depresjon-aggregate-report.md#reproduce-the-aggregate-results).
+
+Before fitting an adjusted model, verify each candidate variable’s coding and
+whether it has the same meaning and availability in both cohorts. Document the
+estimand, covariate choices, missing-data policy, and model checks before
+looking at adjusted effects. Keep the existing unadjusted report as the
+reference analysis.
+
+For diagnosis-specific work, verify the labels, eligible sample sizes and
+privacy requirements first. Specify the population, contrast, uncertainty
+method and reporting rules before computing subgroup outcomes. Unknown wear
+and device-clock settings remain limitations.
 
 Keep human data, participant derivatives and private audit logs in approved
-local storage. Public examples and CI use synthetic recordings.
+local storage. Public CI uses synthetic input.
