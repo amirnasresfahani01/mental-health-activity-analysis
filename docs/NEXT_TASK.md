@@ -1,11 +1,10 @@
-# Next task — Review and freeze the recording contract
+# Next task — Audit the aggregate analysis
 
-Review the [draft analysis contract](analysis_contract.md) before inspecting
-human-data group outcomes. Resolve or document the uncertainty around the
-device clock, DST and wear flags. Review the day coverage and participant
-eligibility rules using private, outcome-blind summaries. Record the chosen
-handling for clock-change days and freeze the primary and sensitivity rules.
+Review the published [Depresjon aggregate report](depresjon-aggregate-report.md)
+against the frozen local protocol. Prioritize independent reproduction and
+review of the device clock, wear uncertainty, and potential confounding.
+The current comparison pools the condition cohort. Any diagnosis-specific
+analysis requires separately defined eligibility and reporting rules.
 
-The public repository demonstrates both coverage policies with synthetic data.
-Keep human data, participant-level derivatives and private review logs in
-approved local storage.
+Keep human data, participant derivatives and private audit logs in approved
+local storage. Public examples and CI use synthetic recordings.
