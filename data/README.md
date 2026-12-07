@@ -1,6 +1,6 @@
 # Depresjon dataset: provenance and access
 
-Status: **metadata reviewed; archive not downloaded or validated** (2026-12-06).
+Status: **official publisher documentation retrieved; original archive not downloaded or validated** (2026-12-07).
 
 ## Sources
 
@@ -10,7 +10,7 @@ Status: **metadata reviewed; archive not downloaded or validated** (2026-12-06).
 - OpenAIRE record: https://explore.openaire.eu/search/dataset?pid=10.5281%2Fzenodo.1219549
 - Dataset paper: Garcia-Ceja, E., Riegler, M., Jakobsen, P., Torresen, J., Nordgreen, T., Oedegaard, K. J., & Fasmer, O. B. (2018). Depresjon: A Motor Activity Database of Depression Episodes in Unipolar and Bipolar Patients. Proceedings of the 9th ACM Multimedia Systems Conference. https://doi.org/10.1145/3204949.3208125
 
-Publisher and catalog text was retrieved through indexed search results. Direct opening of the Zenodo record failed during this review. Confirm the original record, version, file metadata and terms before downloading.
+The publisher's official source [datasets/depresjon.md](https://github.com/simula/datasets.simula.no/blob/main/datasets/depresjon.md) was retrieved directly (Git blob 86f20bf019eae02eb8046a718c2f77d0df3eea1c). It identifies https://datasets.simula.no/downloads/depresjon.zip, advertised as 5.39 MB. Direct Zenodo and DataCite API access failed. The primary record version, publisher checksum and exact conditions remain unverified. See [local-only preflight](../docs/data_preflight.md).
 
 ## Reported usage conditions
 
