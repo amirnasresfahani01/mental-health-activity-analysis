@@ -16,15 +16,8 @@ class ActivityStability:
     intradaily_variability: float | None
 
 
-def extract_stability(stream: TextIO, *, minimum_days: int = 2) -> ActivityStability:
-    """Use the longest contiguous run of complete naive calendar days.
-
-    Ties select the earliest run. No gaps are bridged or imputed. Metrics
-    use hourly means; constant profiles and insufficient coverage yield None.
-    This is a synthetic prototype, not a validated human-data protocol.
-    """
-    if type(minimum_days) is not int or minimum_days < 2:
-        raise ValueError("minimum_days must be an integer of at least two")
+def longest_complete_run(stream: TextIO) -> tuple[int, int, list[tuple[int, ...]]]:
+    """Return observed days, complete days and earliest longest complete run."""
     observed = complete = 0
     best, current = [], []
     previous = None
@@ -45,7 +38,20 @@ def extract_stability(stream: TextIO, *, minimum_days: int = 2) -> ActivityStabi
         current.append(tuple(totals))
         previous = day
         if len(current) > len(best):
-            best = current.copy()
+            best = current
+    return observed, complete, best
+
+
+def extract_stability(stream: TextIO, *, minimum_days: int = 2) -> ActivityStability:
+    """Use the longest contiguous run of complete naive calendar days.
+
+    Ties select the earliest run. No gaps are bridged or imputed. Metrics
+    use hourly means; constant profiles and insufficient coverage yield None.
+    This is a synthetic prototype, not a validated human-data protocol.
+    """
+    if type(minimum_days) is not int or minimum_days < 2:
+        raise ValueError("minimum_days must be an integer of at least two")
+    observed, complete, best = longest_complete_run(stream)
     d = len(best)
     if d < minimum_days:
         return ActivityStability(observed, complete, d, None, None)
