@@ -33,7 +33,11 @@ def benchmark(days=30, repeats=3):
                 value = (i * 17 + i // 60 * 13) % 211
                 stream.write(f"{stamp:%Y-%m-%d %H:%M:%S},{stamp:%Y-%m-%d},{value}\n")
         size = path.stat().st_size
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        hasher = hashlib.sha256()
+        with path.open("rb") as source:
+            for block in iter(lambda: source.read(1024 * 1024), b""):
+                hasher.update(block)
+        digest = hasher.hexdigest()
 
         def run(extractor):
             with path.open("r", encoding="utf-8", newline="") as stream:
