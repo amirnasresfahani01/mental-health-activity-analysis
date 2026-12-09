@@ -45,3 +45,11 @@ Regenerate with `uv run --no-sync python -B -m examples.generate_acf_report` and
 Three invented 72-hour fixtures demonstrate dominant period and exact daily-bin power fraction. The mixed fixture combines a daily cosine and Nyquist alternation; the expected daily fraction is approximately 8/9. Display values are rounded. The chart generator calls the actual FFT feature implementation. See [spectral method and limitations](activity_spectrum.md). No human results are represented.
 
 Regenerate with `uv run --no-sync python -B -m examples.generate_spectrum_report` and verify using `--check`. Exact SVG equivalence is checked in the locked NumPy environment.
+
+## Verified synthetic ML evaluation
+
+![Synthetic model performance](assets/verified-synthetic-ml.svg)
+
+![Synthetic reliability diagram](assets/synthetic-calibration.svg)
+
+From the [reviewed CI snapshot](verified-synthetic-ml.md), the five-bin count-weighted absolute calibration gap is 5.56 percentage points. Only three bins contain observations. This descriptive ECE depends on binning and is not proof of calibration. Regenerate the calibration figure with `python -B -m examples.generate_calibration_report`. Exact SVG matching is tested; the earlier performance dashboard remains static. No human data.
