@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Conditional synthetic bootstrap intervals</title>
+<desc id="desc">Nominal 95 percent intervals for AUC, AP and Brier; artificial data only.</desc>
+<rect width="760" height="340" fill="#ffffff"/>
+<g font-family="sans-serif" fill="#172b42">
+<text x="30" y="35" font-size="21" font-weight="bold">Conditional bootstrap intervals</text>
+<text x="30" y="59" font-size="13">Artificial data only | 2,000 resamples | Fixed OOF predictions</text>
+<path d="M200 80 V255" stroke="#dce4ec"/>
+<text x="200" y="274" text-anchor="middle" font-size="12">0.0</text>
+<path d="M300 80 V255" stroke="#dce4ec"/>
+<text x="300" y="274" text-anchor="middle" font-size="12">0.2</text>
+<path d="M400 80 V255" stroke="#dce4ec"/>
+<text x="400" y="274" text-anchor="middle" font-size="12">0.4</text>
+<path d="M500 80 V255" stroke="#dce4ec"/>
+<text x="500" y="274" text-anchor="middle" font-size="12">0.6</text>
+<path d="M600 80 V255" stroke="#dce4ec"/>
+<text x="600" y="274" text-anchor="middle" font-size="12">0.8</text>
+<path d="M700 80 V255" stroke="#dce4ec"/>
+<text x="700" y="274" text-anchor="middle" font-size="12">1.0</text>
+<text x="185" y="114" text-anchor="end" font-size="14">ROC AUC</text>
+<path d="M450.00 90 V130" stroke="#b94b32" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M445.00 110 H564.39 M445.00 104 v12 M564.39 104 v12" stroke="#477cae" stroke-width="3"/>
+<circle cx="506.56" cy="110" r="5" fill="#477cae"/>
+<text x="185" y="174" text-anchor="end" font-size="14">Average precision</text>
+<path d="M450.00 150 V190" stroke="#b94b32" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M467.02 170 H573.69 M467.02 164 v12 M573.69 164 v12" stroke="#477cae" stroke-width="3"/>
+<circle cx="516.34" cy="170" r="5" fill="#477cae"/>
+<text x="185" y="234" text-anchor="end" font-size="14">Brier score</text>
+<path d="M325.00 210 V250" stroke="#b94b32" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M309.05 230 H329.20 M309.05 224 v12 M329.20 224 v12" stroke="#477cae" stroke-width="3"/>
+<circle cx="319.16" cy="230" r="5" fill="#477cae"/>
+<text x="200" y="310" font-size="12" fill="#477cae">Point and nominal 95% interval</text>
+<text x="480" y="310" font-size="12" fill="#b94b32">Dashed: reference</text>
+</g>
+</svg>
