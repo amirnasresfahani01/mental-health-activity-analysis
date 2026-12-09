@@ -1,0 +1,7 @@
+# Training-only synthetic preprocessing
+
+The adapter accepts exactly one integrated feature vector per training participant. It rejects held-out, unknown, duplicate or missing training IDs and overlapping splits. Coverage counts, participant identifiers and labels are excluded from the fixed eleven-feature candidate schema. For each column, it drops entirely missing training columns, fills missing entries with the training median, then centers and scales using the imputed training mean and population standard deviation. Constant columns use scale one. The fitted immutable parameters are reused unchanged for held-out transformations. A held-out value cannot resurrect a dropped column.
+
+The default policy is an engineering choice, not a validated clinical feature selection or missing-data policy. Missingness may encode recording quality; even excluding explicit coverage counts does not eliminate all confounding or leakage. Fit again inside each training fold when using cross-validation. Do not select features or tune using held-out outcomes. This adapter does not validate the provenance of the underlying recordings or prevent duplicate identities under different IDs.
+
+Run `python -B -m unittest discover -s tests -p test_training_preprocessing.py -v`. Seven synthetic tests cover statistics, constant and absent columns, extreme holdout values, split integrity and invalid inputs. No new dependencies or human records. The outcome-blind covariate task is unchanged.
