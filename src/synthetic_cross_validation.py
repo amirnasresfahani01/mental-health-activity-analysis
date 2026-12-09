@@ -7,6 +7,7 @@ from src.integrated_features import SyntheticFeatures
 from src.participant_split import ParticipantSplit
 from src.synthetic_logistic import BinaryMetrics, binary_metrics, fit_logistic
 from src.training_preprocessing import fit_preprocessor
+from src.probability_metrics import ProbabilityMetrics, probability_metrics, sigmoid
 
 
 def participant_folds(rows, *, folds=5, seed=42):
@@ -43,6 +44,8 @@ class CrossValidationResult:
     fold_logistic: tuple[BinaryMetrics, ...]
     pooled_majority: BinaryMetrics
     pooled_logistic: BinaryMetrics
+    logistic_probability: ProbabilityMetrics
+    prevalence_probability: ProbabilityMetrics
 
 
 def evaluate_cross_validation(rows: Iterable[tuple[str, int, SyntheticFeatures]],
@@ -61,14 +64,18 @@ def evaluate_cross_validation(rows: Iterable[tuple[str, int, SyntheticFeatures]]
                                folds=folds, seed=seed)
     pooled_y, pooled_majority, pooled_logistic = [], [], []
     majority_metrics, logistic_metrics = [], []
+    scores, prevalence_scores = [], []
     for split in splits:
         pre = fit_preprocessor(((i, records[i][1]) for i in split.train), split)
         y = [records[i][0] for i in split.train]
         beta = fit_logistic([pre.transform(records[i][1]) for i in split.train], y)
         truth = [records[i][0] for i in split.test]
         baseline = [int(2*sum(y) > len(y))] * len(truth)
-        predictions = [int(beta[0] + sum(b*v for b,v in zip(
-            beta[1:], pre.transform(records[i][1]))) >= 0) for i in split.test]
+        logits = [beta[0] + sum(b*v for b,v in zip(
+            beta[1:], pre.transform(records[i][1]))) for i in split.test]
+        predictions = [int(z >= 0) for z in logits]
+        scores.extend(sigmoid(z) for z in logits)
+        prevalence_scores.extend([sum(y)/len(y)] * len(truth))
         majority_metrics.append(binary_metrics(truth, baseline))
         logistic_metrics.append(binary_metrics(truth, predictions))
         pooled_y.extend(truth)
@@ -77,4 +84,6 @@ def evaluate_cross_validation(rows: Iterable[tuple[str, int, SyntheticFeatures]]
     return CrossValidationResult(tuple(len(s.test) for s in splits),
                                  tuple(majority_metrics), tuple(logistic_metrics),
                                  binary_metrics(pooled_y, pooled_majority),
-                                 binary_metrics(pooled_y, pooled_logistic))
+                                 binary_metrics(pooled_y, pooled_logistic),
+                                 probability_metrics(pooled_y, scores),
+                                 probability_metrics(pooled_y, prevalence_scores))
