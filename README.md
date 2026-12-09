@@ -120,6 +120,8 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Hourly autocorrelation](docs/activity_autocorrelation.md)
 - [Spectral features](docs/activity_spectrum.md)
 - [Integrated synthetic feature extraction](docs/integrated_features.md)
+- [Single-pass feature extraction](docs/single_pass_features.md)
+- [Verified feature benchmark](docs/verified-feature-benchmark.md): 4.66–5.22x speedup on a synthetic 43,200-row workload with exact output parity.
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity
