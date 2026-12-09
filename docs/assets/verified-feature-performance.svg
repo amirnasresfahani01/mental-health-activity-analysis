@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490" role="img">
+<title>Measured single-pass feature extraction performance</title>
+<rect width="960" height="490" fill="#ffffff"/>
+<g font-family="sans-serif" fill="#142b42">
+<text x="40" y="40" font-size="26" font-weight="bold">Single-pass feature extraction | measured performance</text>
+<text x="40" y="68" font-size="14">43,200 synthetic rows; median of three repeats; exact 15-field parity</text>
+<rect x="40" y="87" width="14" height="14" fill="#64748b"/><text x="62" y="99" font-size="13">Five-pass reference</text>
+<rect x="250" y="87" width="14" height="14" fill="#176b87"/><text x="272" y="99" font-size="13">Single-pass adapter</text>
+<text x="40" y="132" font-size="19" font-weight="bold">Linux | 5.22x faster</text>
+<rect x="40" y="146" width="407" height="22" rx="3" fill="#64748b"/>
+<text x="455" y="162" font-size="14">478.4 ms</text>
+<rect x="40" y="180" width="78" height="22" rx="3" fill="#176b87"/>
+<text x="126" y="196" font-size="14">91.7 ms</text>
+<text x="680" y="157" font-size="15">471,183 rows/s</text>
+<text x="680" y="181" font-size="14">Traced peak: +992 B</text>
+<text x="40" y="277" font-size="19" font-weight="bold">Windows | 4.66x faster</text>
+<rect x="40" y="291" width="530" height="22" rx="3" fill="#64748b"/>
+<text x="578" y="307" font-size="14">623.5 ms</text>
+<rect x="40" y="325" width="114" height="22" rx="3" fill="#176b87"/>
+<text x="162" y="341" font-size="14">133.7 ms</text>
+<text x="680" y="302" font-size="15">323,181 rows/s</text>
+<text x="680" y="326" font-size="14">Traced peak: +992 B</text>
+<text x="40" y="441" font-size="13">Memory is tracemalloc peak, not total process RSS. Different CI runners; not an OS comparison.</text>
+<text x="40" y="466" font-size="13">Source: GitHub Actions run 48196404447 | synthetic only; no human recordings</text>
+</g>
+</svg>
