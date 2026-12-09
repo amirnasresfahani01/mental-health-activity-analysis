@@ -117,6 +117,9 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Depresjon aggregate report](docs/depresjon-aggregate-report.md)
 - [Exploratory group comparison](docs/group_comparison.md)
 - [Synthetic performance measurements](docs/benchmarks.md)
+- [Hourly autocorrelation](docs/activity_autocorrelation.md)
+- [Spectral features](docs/activity_spectrum.md)
+- [Integrated synthetic feature extraction](docs/integrated_features.md)
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity
