@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img">
+<title>Synthetic standardized coefficient stability</title>
+<rect width="880" height="360" fill="white"/>
+<g font-family="sans-serif" fill="#142b42">
+<text x="30" y="35" font-size="24" font-weight="bold">Synthetic ML | coefficient stability</text>
+<text x="30" y="59" font-size="13">Five training folds; observed ranges, not confidence intervals</text>
+<path d="M190 90 V260" stroke="#64748b" stroke-opacity="0.18" fill="none"/>
+<text x="190" y="279" text-anchor="middle" font-size="12">-0.1</text>
+<path d="M270 90 V260" stroke="#64748b" stroke-opacity="0.7" fill="none"/>
+<text x="270" y="279" text-anchor="middle" font-size="12">0.0</text>
+<path d="M350 90 V260" stroke="#64748b" stroke-opacity="0.18" fill="none"/>
+<text x="350" y="279" text-anchor="middle" font-size="12">0.1</text>
+<path d="M430 90 V260" stroke="#64748b" stroke-opacity="0.18" fill="none"/>
+<text x="430" y="279" text-anchor="middle" font-size="12">0.2</text>
+<path d="M510 90 V260" stroke="#64748b" stroke-opacity="0.18" fill="none"/>
+<text x="510" y="279" text-anchor="middle" font-size="12">0.3</text>
+<path d="M590 90 V260" stroke="#64748b" stroke-opacity="0.18" fill="none"/>
+<text x="590" y="279" text-anchor="middle" font-size="12">0.4</text>
+<path d="M670 90 V260" stroke="#64748b" stroke-opacity="0.18" fill="none"/>
+<text x="670" y="279" text-anchor="middle" font-size="12">0.5</text>
+<path d="M750 90 V260" stroke="#64748b" stroke-opacity="0.18" fill="none"/>
+<text x="750" y="279" text-anchor="middle" font-size="12">0.6</text>
+<text x="30" y="134" font-size="14">mean_activity</text>
+<path d="M523 130 H714 M523 122 V138 M714 122 V138" stroke="#176b87" stroke-width="3" fill="none"/>
+<circle cx="619" cy="130" r="6" fill="#176b87"/>
+<text x="619" y="115" text-anchor="middle" font-size="13">0.4367</text>
+<text x="30" y="154" font-size="12">Positive: 5/5</text>
+<text x="30" y="219" font-size="14">zero_fraction</text>
+<path d="M266 215 H377 M266 207 V223 M377 207 V223" stroke="#176b87" stroke-width="3" fill="none"/>
+<circle cx="310" cy="215" r="6" fill="#176b87"/>
+<text x="310" y="200" text-anchor="middle" font-size="13">0.0499</text>
+<text x="30" y="239" font-size="12">Positive: 3/5</text>
+<text x="470" y="305" text-anchor="middle" font-size="13">Standardized log-odds slope</text>
+<text x="30" y="340" font-size="12">Source: CI run 48410318813 | artificial vectors only | no clinical inference</text>
+</g>
+</svg>
