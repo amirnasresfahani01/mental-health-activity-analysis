@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img">
+<title>Verified synthetic classification evaluation</title>
+<rect width="960" height="540" fill="#ffffff"/>
+<g font-family="sans-serif" fill="#142b42">
+<text x="32" y="40" font-size="26" font-weight="bold">Synthetic ML | verified evaluation</text>
+<text x="32" y="66" font-size="14">80 artificial vectors | 5 folds | no clinical evidence</text>
+<text x="32" y="104" font-size="15" font-weight="bold">Accuracy</text>
+<rect x="32" y="113" width="207" height="17" rx="3" fill="#176b87"/>
+<text x="247" y="127" font-size="13">0.5750</text>
+<rect x="32" y="135" width="180" height="12" rx="3" fill="#64748b"/>
+<text x="220" y="146" font-size="12">0.5000</text>
+<text x="32" y="181" font-size="15" font-weight="bold">ROC AUC</text>
+<rect x="32" y="190" width="221" height="17" rx="3" fill="#176b87"/>
+<text x="261" y="204" font-size="13">0.6131</text>
+<rect x="32" y="212" width="180" height="12" rx="3" fill="#64748b"/>
+<text x="220" y="223" font-size="12">0.5000</text>
+<text x="32" y="258" font-size="15" font-weight="bold">Average precision</text>
+<rect x="32" y="267" width="228" height="17" rx="3" fill="#176b87"/>
+<text x="268" y="281" font-size="13">0.6327</text>
+<rect x="32" y="289" width="180" height="12" rx="3" fill="#64748b"/>
+<text x="220" y="300" font-size="12">0.5000</text>
+<text x="32" y="335" font-size="15" font-weight="bold">Brier (lower better)</text>
+<rect x="32" y="344" width="86" height="17" rx="3" fill="#176b87"/>
+<text x="126" y="358" font-size="13">0.2383</text>
+<rect x="32" y="366" width="90" height="12" rx="3" fill="#64748b"/>
+<text x="130" y="377" font-size="12">0.2500</text>
+<text x="560" y="104" font-size="18" font-weight="bold">Confusion matrix</text>
+<text x="660" y="130" font-size="13">Predicted 0</text>
+<text x="788" y="130" font-size="13">Predicted 1</text>
+<text x="560" y="178" font-size="13">Actual 0</text>
+<text x="560" y="258" font-size="13">Actual 1</text>
+<rect x="650" y="140" width="122" height="72" rx="4" fill="#dceef2"/>
+<text x="711" y="171" text-anchor="middle" font-size="24" font-weight="bold">27</text>
+<text x="711" y="193" text-anchor="middle" font-size="13">TN</text>
+<rect x="780" y="140" width="122" height="72" rx="4" fill="#fce8cf"/>
+<text x="841" y="171" text-anchor="middle" font-size="24" font-weight="bold">13</text>
+<text x="841" y="193" text-anchor="middle" font-size="13">FP</text>
+<rect x="650" y="220" width="122" height="72" rx="4" fill="#fce8cf"/>
+<text x="711" y="251" text-anchor="middle" font-size="24" font-weight="bold">21</text>
+<text x="711" y="273" text-anchor="middle" font-size="13">FN</text>
+<rect x="780" y="220" width="122" height="72" rx="4" fill="#dceef2"/>
+<text x="841" y="251" text-anchor="middle" font-size="24" font-weight="bold">19</text>
+<text x="841" y="273" text-anchor="middle" font-size="13">TP</text>
+<text x="560" y="330" font-size="18" font-weight="bold">Fold accuracy</text>
+<rect x="570" y="387" width="48" height="63" fill="#176b87"/>
+<text x="594" y="380" text-anchor="middle" font-size="12">62.5%</text>
+<text x="594" y="468" text-anchor="middle" font-size="12">F1</text>
+<rect x="640" y="406" width="48" height="44" fill="#176b87"/>
+<text x="664" y="399" text-anchor="middle" font-size="12">43.8%</text>
+<text x="664" y="468" text-anchor="middle" font-size="12">F2</text>
+<rect x="710" y="375" width="48" height="75" fill="#176b87"/>
+<text x="734" y="368" text-anchor="middle" font-size="12">75.0%</text>
+<text x="734" y="468" text-anchor="middle" font-size="12">F3</text>
+<rect x="780" y="406" width="48" height="44" fill="#176b87"/>
+<text x="804" y="399" text-anchor="middle" font-size="12">43.8%</text>
+<text x="804" y="468" text-anchor="middle" font-size="12">F4</text>
+<rect x="850" y="387" width="48" height="63" fill="#176b87"/>
+<text x="874" y="380" text-anchor="middle" font-size="12">62.5%</text>
+<text x="874" y="468" text-anchor="middle" font-size="12">F5</text>
+<line x1="560" x2="915" y1="400" y2="400" stroke="#64748b" stroke-dasharray="4 3"/>
+<rect x="32" y="430" width="14" height="14" fill="#176b87"/><text x="54" y="442" font-size="13">Logistic</text>
+<rect x="150" y="430" width="14" height="14" fill="#64748b"/><text x="172" y="442" font-size="13">Reference</text>
+<text x="32" y="510" font-size="13">Source: CI run 48381341191 | identical aggregate results on both runners | synthetic only</text>
+</g>
+</svg>
