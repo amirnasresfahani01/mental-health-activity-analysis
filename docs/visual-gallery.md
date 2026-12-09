@@ -71,3 +71,9 @@ From the [reviewed CI snapshot](verified-synthetic-ml.md), the five-bin count-we
 ![Coefficient and permutation diagnostics](assets/verified-permutation-importance.svg)
 
 [CI run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48415325028) and [reviewed JSON](verified-permutation-importance.json): 204 tests passed on both runners. Across both diagnostics the maximum absolute numeric runner difference was 5.551e-17. Mean Brier increases were +0.0265234 for mean activity and -0.00231562 for zero fraction. The latter is not evidence that removing the feature will improve future predictions. Both diagnostics describe the artificial fixture and are not causal or clinical findings. The ranges are descriptive, not confidence intervals. Regenerate with `python -B -m examples.generate_permutation_report`; exact SVG matching is tested.
+
+## Verified synthetic split sensitivity
+
+![Ten-seed evaluation](assets/verified-seed-sensitivity.svg)
+
+See the [reviewed report](verified-seed-sensitivity.md) for all ten seeds and both runner snapshots. Spread is descriptive, not confidence intervals. The figure uses a common 0–1 vertical scale. Regenerate with `python -B -m examples.generate_seed_report`.
