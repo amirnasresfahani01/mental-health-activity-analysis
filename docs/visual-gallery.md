@@ -59,3 +59,9 @@ From the [reviewed CI snapshot](verified-synthetic-ml.md), the five-bin count-we
 ![ROC and precision-recall curves](assets/verified-ranking-curves.svg)
 
 [CI run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48406646054) and [reviewed coordinates](verified-ranking-curves.json): 79 identical count points on both runners, including origin. ROC AUC 0.613125 and average precision 0.6326850965754818. All 193 tests passed. The PR polyline joins measured operating points; AP is computed by recall-weighted precision, not the area of that polyline. Regenerate with `python -B -m examples.generate_ranking_report`. No human data or clinical claims.
+
+## Verified synthetic coefficient stability
+
+![Standardized coefficient means and ranges](assets/verified-coefficient-stability.svg)
+
+[CI run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48410318813) and [reviewed JSON](verified-coefficient-stability.json). All 198 tests passed on both runners. The maximum absolute numeric difference between reported coefficient summaries was 1.110e-16. Mean activity had positive slopes in five of five folds; zero fraction in three of five. These are descriptive standardized slopes of the artificial fixture, not causal importance or clinical effects. Ranges are not confidence intervals. Regenerate with `python -B -m examples.generate_coefficient_report`; exact SVG matching is tested.
