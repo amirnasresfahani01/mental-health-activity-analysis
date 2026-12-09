@@ -1,0 +1,97 @@
+{
+  "run_id": 48198965027,
+  "job_id": 147946000722,
+  "source_pr": 28,
+  "measurements": [
+    {
+      "cost_usd": null,
+      "csv_bytes": 1489500,
+      "csv_sha256": "4b3f49bbd9a0786c1c2afdd90df0bef5695d91945ed6ec19de8bb0364674d205",
+      "days": 30,
+      "exact_feature_parity": true,
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "numpy": "2.5.5",
+      "platform": "Linux",
+      "processor": "x86_64",
+      "python": "3.12.14",
+      "repeats": 3,
+      "results": {
+        "reference": {
+          "median_seconds": 0.3530442530000002,
+          "peak_traced_bytes": 89744,
+          "rows_per_second": 122364.26349645175,
+          "seconds": [
+            0.35241784399999787,
+            0.3530442530000002,
+            0.3534111469999992
+          ]
+        },
+        "single_pass": {
+          "median_seconds": 0.06754483199999939,
+          "peak_traced_bytes": 90736,
+          "rows_per_second": 639575.2083593959,
+          "seconds": [
+            0.06754483199999939,
+            0.06797540100000177,
+            0.06731168700000012
+          ]
+        }
+      },
+      "revision": "0171712c480d408fb62147cbc6b7f73d881cb519",
+      "rows": 43200,
+      "schema": [
+        "timestamp",
+        "date",
+        "activity"
+      ],
+      "speedup": 5.22681369612413,
+      "synthetic": true
+    },
+    {
+      "cost_usd": null,
+      "csv_bytes": 8936892,
+      "csv_sha256": "7ff69b46d2dccbb6131271ff90e9d6da4d0a02c2fb28766a104261616a6301a7",
+      "days": 180,
+      "exact_feature_parity": true,
+      "logical_cpus": 4,
+      "machine": "x86_64",
+      "numpy": "2.5.5",
+      "platform": "Linux",
+      "processor": "x86_64",
+      "python": "3.12.14",
+      "repeats": 3,
+      "results": {
+        "reference": {
+          "median_seconds": 2.2574285040000035,
+          "peak_traced_bytes": 504773,
+          "rows_per_second": 114820.91217538714,
+          "seconds": [
+            2.240558874999998,
+            2.2633561359999987,
+            2.2574285040000035
+          ]
+        },
+        "single_pass": {
+          "median_seconds": 0.427134934999998,
+          "peak_traced_bytes": 505856,
+          "rows_per_second": 606833.9973175016,
+          "seconds": [
+            0.4270444380000029,
+            0.42730305700000315,
+            0.427134934999998
+          ]
+        }
+      },
+      "revision": "0171712c480d408fb62147cbc6b7f73d881cb519",
+      "rows": 259200,
+      "schema": [
+        "timestamp",
+        "date",
+        "activity"
+      ],
+      "speedup": 5.28504769575922,
+      "synthetic": true
+    }
+  ]
+}
