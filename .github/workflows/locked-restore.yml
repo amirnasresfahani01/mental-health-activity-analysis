@@ -57,5 +57,7 @@ jobs:
         run: uv run --no-sync python -B -m benchmarks.feature_benchmark --days 180 --repeats 3
       - name: Evaluate overlapping synthetic classification fixture
         run: uv run --no-sync python -B -m examples.synthetic_probability_evaluation
+      - name: Evaluate synthetic split sensitivity
+        run: uv run --no-sync python -B -m examples.synthetic_seed_sensitivity
       - name: Confirm no tracked files changed
         run: git diff --exit-code
