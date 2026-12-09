@@ -61,5 +61,7 @@ jobs:
         run: uv run --no-sync python -B -m examples.synthetic_seed_sensitivity
       - name: Evaluate prespecified synthetic label null
         run: uv run --no-sync python -B -m examples.synthetic_label_permutation
+      - name: Evaluate conditional synthetic participant bootstrap
+        run: uv run --no-sync python -B -m examples.synthetic_participant_bootstrap
       - name: Confirm no tracked files changed
         run: git diff --exit-code
