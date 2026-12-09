@@ -1,0 +1,7 @@
+# Synthetic held-out permutation importance
+
+For each fitted fold, hold preprocessing and logistic coefficients fixed. Shuffle one already-imputed and standardized validation feature across participants, using 20 deterministic permutations shared across columns (seed 42 plus fold index by default). Measure permuted Brier score minus the unperturbed fold Brier score. Positive values indicate worse probability predictions after perturbation; negative values are retained. The result summarizes equal-weight fold-repeat changes, not participant-weighted pooled importance for unequal folds. Dropped features are omitted, not scored as zero. The same 20 permutations per fold allow column comparisons without independent shuffle draws.
+
+This is conditional model reliance under marginal feature perturbations, not causal importance. Permutations can break feature dependencies and imputed missingness patterns. Overlapping folds and repeated permutations are dependent; their spread is descriptive, not a confidence interval. No feature selection or tuning uses these results. Default evaluation omits the diagnostic; the fixed artificial CI example explicitly opts in. Human-data outputs require separate privacy review.
+
+Run `uv run --no-sync python -B -m unittest discover -s tests -p test_permutation_importance.py -v`. Five tests cover signal, unused and constant columns, negative changes, missing columns, validation and integration. No new dependencies or human records. Actual numeric results require CI review.
