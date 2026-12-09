@@ -123,6 +123,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Single-pass feature extraction](docs/single_pass_features.md)
 - [Verified feature benchmark](docs/verified-feature-benchmark.md): 4.66–5.22x speedup on a synthetic 43,200-row workload with exact output parity.
 - [Verified feature scaling](docs/verified-feature-scaling.md): 259,200 synthetic rows, 5.29x speedup with exact parity on one Ubuntu runner.
+- [Verified synthetic ML evaluation](docs/verified-synthetic-ml.md): overlapping artificial vectors, modest discrimination and documented errors.
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity
