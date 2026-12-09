@@ -83,3 +83,9 @@ See the [reviewed report](verified-seed-sensitivity.md) for all ten seeds and bo
 [Statistical report](verified-label-permutation.md) — artificial participants only; p = 0.07.
 
 ![Synthetic null distribution](assets/verified-label-permutation.svg)
+
+## Verified conditional participant bootstrap
+
+[Report and limitations](verified-participant-bootstrap.md) — artificial participants only.
+
+![Conditional bootstrap intervals](assets/verified-participant-bootstrap.svg)
