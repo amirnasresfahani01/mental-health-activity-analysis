@@ -53,3 +53,9 @@ Regenerate with `uv run --no-sync python -B -m examples.generate_spectrum_report
 ![Synthetic reliability diagram](assets/synthetic-calibration.svg)
 
 From the [reviewed CI snapshot](verified-synthetic-ml.md), the five-bin count-weighted absolute calibration gap is 5.56 percentage points. Only three bins contain observations. This descriptive ECE depends on binning and is not proof of calibration. Regenerate the calibration figure with `python -B -m examples.generate_calibration_report`. Exact SVG matching is tested; the earlier performance dashboard remains static. No human data.
+
+## Verified synthetic ranking curves
+
+![ROC and precision-recall curves](assets/verified-ranking-curves.svg)
+
+[CI run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48406646054) and [reviewed coordinates](verified-ranking-curves.json): 79 identical count points on both runners, including origin. ROC AUC 0.613125 and average precision 0.6326850965754818. All 193 tests passed. The PR polyline joins measured operating points; AP is computed by recall-weighted precision, not the area of that polyline. Regenerate with `python -B -m examples.generate_ranking_report`. No human data or clinical claims.
