@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "run_id": 48410318813,
+  "source_pr": 40,
+  "measurements": [
+    {
+      "job_id": 148683789874,
+      "runner": "Ubuntu 24.04",
+      "coefficients": [
+        {
+          "feature": "mean_activity",
+          "maximum": 0.5546517293315749,
+          "mean": 0.4366572359132626,
+          "minimum": 0.31604027118657063,
+          "negative_folds": 0,
+          "population_sd": 0.09293967145311643,
+          "positive_folds": 5,
+          "retained_folds": 5,
+          "zero_folds": 0
+        },
+        {
+          "feature": "zero_fraction",
+          "maximum": 0.13342405855292738,
+          "mean": 0.04990965379615969,
+          "minimum": -0.005244396389101072,
+          "negative_folds": 2,
+          "population_sd": 0.05972813423979158,
+          "positive_folds": 3,
+          "retained_folds": 5,
+          "zero_folds": 0
+        }
+      ]
+    },
+    {
+      "job_id": 148683789217,
+      "runner": "Windows 2025",
+      "coefficients": [
+        {
+          "feature": "mean_activity",
+          "maximum": 0.554651729331575,
+          "mean": 0.4366572359132626,
+          "minimum": 0.31604027118657063,
+          "negative_folds": 0,
+          "population_sd": 0.09293967145311646,
+          "positive_folds": 5,
+          "retained_folds": 5,
+          "zero_folds": 0
+        },
+        {
+          "feature": "zero_fraction",
+          "maximum": 0.13342405855292738,
+          "mean": 0.0499096537961597,
+          "minimum": -0.0052443963891010865,
+          "negative_folds": 2,
+          "population_sd": 0.05972813423979159,
+          "positive_folds": 3,
+          "retained_folds": 5,
+          "zero_folds": 0
+        }
+      ]
+    }
+  ]
+}
