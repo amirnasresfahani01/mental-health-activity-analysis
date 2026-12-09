@@ -1,0 +1,293 @@
+{
+  "synthetic": true,
+  "run_id": 48417997936,
+  "source_pr": 44,
+  "measurements": [
+    {
+      "job_id": 148711235348,
+      "runner": "Ubuntu 24.04",
+      "result": {
+        "folds": 5,
+        "runs": [
+          {
+            "accuracy": 0.575,
+            "average_precision": 0.6326850965754818,
+            "brier_score": 0.23831902144351602,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.613125,
+            "seed": 42
+          },
+          {
+            "accuracy": 0.5625,
+            "average_precision": 0.6269677212042591,
+            "brier_score": 0.24559815328348597,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.5815625,
+            "seed": 43
+          },
+          {
+            "accuracy": 0.5625,
+            "average_precision": 0.6125969207967674,
+            "brier_score": 0.23961140772210618,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.60625,
+            "seed": 44
+          },
+          {
+            "accuracy": 0.55,
+            "average_precision": 0.6354852817237839,
+            "brier_score": 0.23898296161482654,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.6065625,
+            "seed": 45
+          },
+          {
+            "accuracy": 0.5625,
+            "average_precision": 0.6510270191388048,
+            "brier_score": 0.23578927146169906,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.625,
+            "seed": 46
+          },
+          {
+            "accuracy": 0.55,
+            "average_precision": 0.6686830117550869,
+            "brier_score": 0.2349527430072575,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.634375,
+            "seed": 47
+          },
+          {
+            "accuracy": 0.5625,
+            "average_precision": 0.6526835632015401,
+            "brier_score": 0.23781601106592007,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.6109375,
+            "seed": 48
+          },
+          {
+            "accuracy": 0.575,
+            "average_precision": 0.6337176735651627,
+            "brier_score": 0.2365738919119603,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.625625,
+            "seed": 49
+          },
+          {
+            "accuracy": 0.575,
+            "average_precision": 0.6576419295343375,
+            "brier_score": 0.23408854867526122,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.6409375,
+            "seed": 50
+          },
+          {
+            "accuracy": 0.55,
+            "average_precision": 0.587206764767758,
+            "brier_score": 0.24449694394081645,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.5840625,
+            "seed": 51
+          }
+        ],
+        "spread": [
+          {
+            "maximum": 0.575,
+            "mean": 0.5625,
+            "metric": "accuracy",
+            "minimum": 0.55,
+            "population_sd": 0.009682458365518508
+          },
+          {
+            "maximum": 0.6409375,
+            "mean": 0.61284375,
+            "metric": "roc_auc",
+            "minimum": 0.5815625,
+            "population_sd": 0.018594380241419725
+          },
+          {
+            "maximum": 0.6686830117550869,
+            "mean": 0.6358694982262982,
+            "metric": "average_precision",
+            "minimum": 0.587206764767758,
+            "population_sd": 0.022510138080339165
+          },
+          {
+            "maximum": 0.24559815328348597,
+            "mean": 0.23862289541268494,
+            "metric": "brier_score",
+            "minimum": 0.23408854867526122,
+            "population_sd": 0.0036230792638975344
+          },
+          {
+            "maximum": 0.5,
+            "mean": 0.5,
+            "metric": "majority_accuracy",
+            "minimum": 0.5,
+            "population_sd": 0
+          },
+          {
+            "maximum": 0.25,
+            "mean": 0.25,
+            "metric": "prevalence_brier",
+            "minimum": 0.25,
+            "population_sd": 0
+          }
+        ]
+      }
+    },
+    {
+      "job_id": 148711234697,
+      "runner": "Windows 2025",
+      "result": {
+        "folds": 5,
+        "runs": [
+          {
+            "accuracy": 0.575,
+            "average_precision": 0.6326850965754818,
+            "brier_score": 0.23831902144351602,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.613125,
+            "seed": 42
+          },
+          {
+            "accuracy": 0.5625,
+            "average_precision": 0.6269677212042591,
+            "brier_score": 0.24559815328348597,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.5815625,
+            "seed": 43
+          },
+          {
+            "accuracy": 0.5625,
+            "average_precision": 0.6125969207967674,
+            "brier_score": 0.23961140772210618,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.60625,
+            "seed": 44
+          },
+          {
+            "accuracy": 0.55,
+            "average_precision": 0.6354852817237839,
+            "brier_score": 0.23898296161482654,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.6065625,
+            "seed": 45
+          },
+          {
+            "accuracy": 0.5625,
+            "average_precision": 0.6510270191388048,
+            "brier_score": 0.23578927146169906,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.625,
+            "seed": 46
+          },
+          {
+            "accuracy": 0.55,
+            "average_precision": 0.6686830117550869,
+            "brier_score": 0.2349527430072575,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.634375,
+            "seed": 47
+          },
+          {
+            "accuracy": 0.5625,
+            "average_precision": 0.6526835632015401,
+            "brier_score": 0.23781601106592012,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.6109375,
+            "seed": 48
+          },
+          {
+            "accuracy": 0.575,
+            "average_precision": 0.6337176735651627,
+            "brier_score": 0.2365738919119603,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.625625,
+            "seed": 49
+          },
+          {
+            "accuracy": 0.575,
+            "average_precision": 0.6576419295343375,
+            "brier_score": 0.23408854867526122,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.6409375,
+            "seed": 50
+          },
+          {
+            "accuracy": 0.55,
+            "average_precision": 0.587206764767758,
+            "brier_score": 0.24449694394081645,
+            "majority_accuracy": 0.5,
+            "prevalence_brier": 0.25,
+            "roc_auc": 0.5840625,
+            "seed": 51
+          }
+        ],
+        "spread": [
+          {
+            "maximum": 0.575,
+            "mean": 0.5625,
+            "metric": "accuracy",
+            "minimum": 0.55,
+            "population_sd": 0.009682458365518508
+          },
+          {
+            "maximum": 0.6409375,
+            "mean": 0.61284375,
+            "metric": "roc_auc",
+            "minimum": 0.5815625,
+            "population_sd": 0.018594380241419725
+          },
+          {
+            "maximum": 0.6686830117550869,
+            "mean": 0.6358694982262982,
+            "metric": "average_precision",
+            "minimum": 0.587206764767758,
+            "population_sd": 0.022510138080339165
+          },
+          {
+            "maximum": 0.24559815328348597,
+            "mean": 0.23862289541268494,
+            "metric": "brier_score",
+            "minimum": 0.23408854867526122,
+            "population_sd": 0.0036230792638975336
+          },
+          {
+            "maximum": 0.5,
+            "mean": 0.5,
+            "metric": "majority_accuracy",
+            "minimum": 0.5,
+            "population_sd": 0
+          },
+          {
+            "maximum": 0.25,
+            "mean": 0.25,
+            "metric": "prevalence_brier",
+            "minimum": 0.25,
+            "population_sd": 0
+          }
+        ]
+      }
+    }
+  ]
+}
