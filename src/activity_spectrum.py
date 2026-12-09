@@ -21,11 +21,16 @@ def extract_spectrum(stream: TextIO, *, minimum_days: int = 3) -> ActivitySpectr
     1/24 cycles/hour for complete calendar days. Undefined metrics are None.
     Synthetic prototype only; not a frozen human-data protocol.
     """
-    import numpy as np
-
     if type(minimum_days) is not int or minimum_days < 2:
         raise ValueError("minimum_days must be an integer of at least two")
     observed, complete, run = longest_complete_run(stream)
+    return spectrum_from_run(observed, complete, run, minimum_days=minimum_days)
+
+
+def spectrum_from_run(observed, complete, run, *, minimum_days):
+    """Compute features from an internally validated contiguous hourly run."""
+    import numpy as np
+
     days = len(run)
     empty = ActivitySpectrum(observed, complete, days, None, None)
     if days < minimum_days:
