@@ -1,0 +1,7 @@
+# Participant-aware synthetic split
+
+Repeated windows from one participant are not independent. This standard-library prototype creates a deterministic, binary-label-stratified holdout by unique participant ID, rather than row count. All windows of an ID must inherit the same assignment. Conflicting labels and insufficient unique participants are rejected. Default test fraction is 25%, with per-class nearest-integer rounding and bounds preserving both classes in both sets. SHA-256 ordering with a fixed seed gives reproducibility independent of input order; it is not anonymization.
+
+The splitter addresses participant overlap only. It does not prevent leakage from globally fitted imputation, scaling, feature selection, duplicated recordings under different IDs or repeated test-set tuning. Fit preprocessing on training participants only; use a separate participant-aware validation strategy for model selection. Keep the final test set untouched until evaluation. Metrics should account for repeated windows and participant-level weighting.
+
+Run `python -B -m unittest discover -s tests -p test_participant_split.py -v`. Seven synthetic tests cover stratification, membership, repeated windows, seed, small classes and validation. No real participant IDs or assignments may be published. This is not a frozen clinical prediction protocol; the existing outcome-blind covariate task is unchanged.
