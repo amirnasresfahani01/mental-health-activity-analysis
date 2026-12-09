@@ -15,4 +15,4 @@ def overlapping_rows():
 
 
 if __name__ == "__main__":
-    print(json.dumps(asdict(evaluate_cross_validation(overlapping_rows(), include_synthetic_curves=True)), allow_nan=False, sort_keys=True))
+    print(json.dumps(asdict(evaluate_cross_validation(overlapping_rows(), include_synthetic_curves=True, include_synthetic_coefficients=True)), allow_nan=False, sort_keys=True))
