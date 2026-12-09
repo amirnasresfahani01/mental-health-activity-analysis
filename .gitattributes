@@ -1,2 +1,5 @@
 # Preserve reproducible lockfile bytes across operating systems.
 uv.lock text eol=lf
+
+# Preserve deterministic generated SVG bytes on Windows and Linux.
+/docs/assets/verified-label-permutation.svg text eol=lf
