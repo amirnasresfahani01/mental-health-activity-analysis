@@ -8,6 +8,7 @@ from src.participant_split import ParticipantSplit
 from src.synthetic_logistic import BinaryMetrics, binary_metrics, fit_logistic
 from src.training_preprocessing import fit_preprocessor
 from src.probability_metrics import ProbabilityMetrics, probability_metrics, sigmoid
+from src.ranking_curves import RankingCurves, ranking_curves
 
 
 def participant_folds(rows, *, folds=5, seed=42):
@@ -46,15 +47,17 @@ class CrossValidationResult:
     pooled_logistic: BinaryMetrics
     logistic_probability: ProbabilityMetrics
     prevalence_probability: ProbabilityMetrics
+    logistic_curves: RankingCurves | None = None
 
 
 def evaluate_cross_validation(rows: Iterable[tuple[str, int, SyntheticFeatures]],
-                              *, folds=5, seed=42) -> CrossValidationResult:
+                              *, folds=5, seed=42, include_synthetic_curves=False) -> CrossValidationResult:
     """Refit preprocessing and fixed logistic model independently per fold.
 
     Returns aggregate metrics only, not participant IDs or predictions.
     No hyperparameter selection or independent external holdout is performed.
     """
+    # Explicit opt-in is for artificial fixtures only; not a privacy guarantee.
     records = {}
     for identifier, label, features in rows:
         if identifier in records:
@@ -86,4 +89,5 @@ def evaluate_cross_validation(rows: Iterable[tuple[str, int, SyntheticFeatures]]
                                  binary_metrics(pooled_y, pooled_majority),
                                  binary_metrics(pooled_y, pooled_logistic),
                                  probability_metrics(pooled_y, scores),
-                                 probability_metrics(pooled_y, prevalence_scores))
+                                 probability_metrics(pooled_y, prevalence_scores),
+                                 ranking_curves(pooled_y, scores) if include_synthetic_curves else None)
