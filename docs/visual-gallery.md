@@ -37,3 +37,11 @@ The generator consumes only the fixed synthetic Python example. A unit test comp
 Both invented profiles repeat every 24 hours. With 72 hourly values and full-series normalization, the lag-24 ACF is 2/3 and lag-48 is 1/3. The alternating profile has lag-1 ACF -71/72. Finite-record taper is not loss of daily periodicity. The curves are not observed human results.
 
 Regenerate with `uv run --no-sync python -B -m examples.generate_acf_report` and verify with the same command plus `--check`. CI checks the committed SVG against the Python generator. See [method](activity_autocorrelation.md).
+
+## Synthetic spectral features
+
+![Synthetic FFT feature comparison](assets/synthetic-spectrum.svg)
+
+Three invented 72-hour fixtures demonstrate dominant period and exact daily-bin power fraction. The mixed fixture combines a daily cosine and Nyquist alternation; the expected daily fraction is approximately 8/9. Display values are rounded. The chart generator calls the actual FFT feature implementation. See [spectral method and limitations](activity_spectrum.md). No human results are represented.
+
+Regenerate with `uv run --no-sync python -B -m examples.generate_spectrum_report` and verify using `--check`. Exact SVG equivalence is checked in the locked NumPy environment.
