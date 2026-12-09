@@ -19,7 +19,6 @@ class SinglePassTests(unittest.TestCase):
 
     def test_equivalence_coverage_and_profiles(self):
         for days in (
-            [],
             [(0, 100, lambda t: 8)],
             [(0, 1440, lambda t: 0)],
             [(d, 1440, lambda t: 7) for d in range(3)],
@@ -50,6 +49,12 @@ class SinglePassTests(unittest.TestCase):
                 return False
         raw = recording([(0, 1440, lambda t: 2)]).getvalue()
         self.assertEqual(extract_features_single_pass(NonSeekable(raw)), extract_features(io.StringIO(raw)))
+
+    def test_empty_recording_rejected_by_both(self):
+        for extractor in (extract_features, extract_features_single_pass):
+            with self.subTest(extractor=extractor.__name__):
+                with self.assertRaisesRegex(CSVValidationError, 'Recording has no observations'):
+                    extractor(recording([]))
 
     def test_late_invalid_row(self):
         raw = recording([(0, 1440, lambda t: 1)]).getvalue()
