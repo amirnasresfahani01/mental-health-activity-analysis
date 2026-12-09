@@ -59,5 +59,7 @@ jobs:
         run: uv run --no-sync python -B -m examples.synthetic_probability_evaluation
       - name: Evaluate synthetic split sensitivity
         run: uv run --no-sync python -B -m examples.synthetic_seed_sensitivity
+      - name: Evaluate prespecified synthetic label null
+        run: uv run --no-sync python -B -m examples.synthetic_label_permutation
       - name: Confirm no tracked files changed
         run: git diff --exit-code
