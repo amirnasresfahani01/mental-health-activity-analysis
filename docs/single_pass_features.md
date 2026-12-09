@@ -4,6 +4,6 @@ The experimental adapter in src/single_pass_features.py validates the minute str
 
 The output schema and coverage thresholds are unchanged. The new adapter consumes the stream to EOF and supports nonseekable input; the reference rewinds its seekable stream. The hourly-run memory requirement grows with the length of contiguous coverage; it is not constant-memory for arbitrarily long recordings.
 
-Five synthetic tests check exact dataclass equality across coverage and signal fixtures, seeded random values, a single parser invocation, nonseekable input and rejection of late malformed rows. No runtime or memory improvement is claimed without benchmarking.
+Six synthetic tests check exact dataclass equality across coverage and signal fixtures, seeded random values, a single parser invocation, nonseekable input and rejection of empty recordings and late malformed rows. No runtime or memory improvement is claimed without benchmarking.
 
 Run `uv run --no-sync python -B -m unittest discover -s tests -p test_single_pass_features.py -v`. The locked NumPy environment is required. No human recordings are used and the covariate feasibility task remains unchanged.
