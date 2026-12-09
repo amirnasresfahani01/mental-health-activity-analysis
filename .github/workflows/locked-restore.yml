@@ -50,5 +50,7 @@ jobs:
           uv run --no-sync python -B -m unittest discover -s tests -v
       - name: Verify lockfile bytes match committed blob
         run: uv run --no-sync python -c "import pathlib, subprocess; actual = pathlib.Path('uv.lock').read_bytes(); expected = subprocess.check_output(['git', 'cat-file', 'blob', 'HEAD:uv.lock']); assert actual == expected, 'Lockfile checkout differs from committed bytes'; print('Lockfile bytes match committed blob')"
+      - name: Measure synthetic feature extraction
+        run: uv run --no-sync python -B -m benchmarks.feature_benchmark --days 30 --repeats 3
       - name: Confirm no tracked files changed
         run: git diff --exit-code
