@@ -28,6 +28,11 @@ def extract_autocorrelation(
             or len(set(lags)) != len(lags)):
         raise ValueError("lags must be distinct positive integers")
     observed, complete, run = longest_complete_run(stream)
+    return autocorrelation_from_run(observed, complete, run, lags=lags, minimum_days=minimum_days)
+
+
+def autocorrelation_from_run(observed, complete, run, *, lags, minimum_days):
+    """Compute features from an internally validated contiguous hourly run."""
     days = len(run)
     values = []
     if days >= minimum_days:
