@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" role="img">
+<title>Verified synthetic ROC and precision-recall curves</title>
+<rect width="880" height="460" fill="white"/>
+<g font-family="sans-serif" fill="#142b42">
+<text x="30" y="34" font-size="24" font-weight="bold">Synthetic ML | ranking curves</text>
+<text x="30" y="57" font-size="13">80 artificial vectors; pooled five-fold evaluation; not clinical evidence</text>
+<text x="65" y="87" font-size="17" font-weight="bold">ROC AUC 0.6131</text>
+<path d="M65 100 V400 M65 400 H365" stroke="#e2e8f0" fill="none"/>
+<text x="65" y="417" text-anchor="middle" font-size="11">0%</text>
+<text x="57" y="404" text-anchor="end" font-size="11">0%</text>
+<path d="M140 100 V400 M65 325 H365" stroke="#e2e8f0" fill="none"/>
+<text x="140" y="417" text-anchor="middle" font-size="11">25%</text>
+<text x="57" y="329" text-anchor="end" font-size="11">25%</text>
+<path d="M215 100 V400 M65 250 H365" stroke="#e2e8f0" fill="none"/>
+<text x="215" y="417" text-anchor="middle" font-size="11">50%</text>
+<text x="57" y="254" text-anchor="end" font-size="11">50%</text>
+<path d="M290 100 V400 M65 175 H365" stroke="#e2e8f0" fill="none"/>
+<text x="290" y="417" text-anchor="middle" font-size="11">75%</text>
+<text x="57" y="179" text-anchor="end" font-size="11">75%</text>
+<path d="M365 100 V400 M65 100 H365" stroke="#e2e8f0" fill="none"/>
+<text x="365" y="417" text-anchor="middle" font-size="11">100%</text>
+<text x="57" y="104" text-anchor="end" font-size="11">100%</text>
+<path d="M65 100 V400 H365" stroke="#142b42" fill="none"/>
+<text x="215" y="437" text-anchor="middle" font-size="12">False positive rate</text>
+<text x="17" y="250" transform="rotate(-90 17 250)" text-anchor="middle" font-size="12">True positive rate</text>
+<text x="505" y="87" font-size="17" font-weight="bold">Average precision 0.6327</text>
+<path d="M505 100 V400 M505 400 H805" stroke="#e2e8f0" fill="none"/>
+<text x="505" y="417" text-anchor="middle" font-size="11">0%</text>
+<text x="497" y="404" text-anchor="end" font-size="11">0%</text>
+<path d="M580 100 V400 M505 325 H805" stroke="#e2e8f0" fill="none"/>
+<text x="580" y="417" text-anchor="middle" font-size="11">25%</text>
+<text x="497" y="329" text-anchor="end" font-size="11">25%</text>
+<path d="M655 100 V400 M505 250 H805" stroke="#e2e8f0" fill="none"/>
+<text x="655" y="417" text-anchor="middle" font-size="11">50%</text>
+<text x="497" y="254" text-anchor="end" font-size="11">50%</text>
+<path d="M730 100 V400 M505 175 H805" stroke="#e2e8f0" fill="none"/>
+<text x="730" y="417" text-anchor="middle" font-size="11">75%</text>
+<text x="497" y="179" text-anchor="end" font-size="11">75%</text>
+<path d="M805 100 V400 M505 100 H805" stroke="#e2e8f0" fill="none"/>
+<text x="805" y="417" text-anchor="middle" font-size="11">100%</text>
+<text x="497" y="104" text-anchor="end" font-size="11">100%</text>
+<path d="M505 100 V400 H805" stroke="#142b42" fill="none"/>
+<text x="655" y="437" text-anchor="middle" font-size="12">Recall</text>
+<text x="457" y="250" transform="rotate(-90 457 250)" text-anchor="middle" font-size="12">Precision</text>
+<path d="M65 400 L365 100 M505 250 H805" stroke="#64748b" stroke-dasharray="5 4" fill="none"/>
+<polyline points="65,400 65,392 65,385 65,377 73,377 73,370 73,362 80,362 80,355 80,347 88,347 95,347 95,340 95,332 103,332 110,332 110,325 118,325 118,317 118,310 118,302 125,302 125,295 133,295 140,295 140,287 140,280 140,272 148,272 148,265 155,265 163,265 163,257 163,250 170,250 178,250 185,250 193,250 193,242 200,242 200,235 208,235 215,227 215,220 215,212 223,212 223,205 223,197 230,197 238,197 238,190 245,190 245,182 253,175 260,175 260,167 260,160 260,152 268,152 268,145 268,137 275,137 275,130 283,130 290,130 298,130 305,130 305,122 313,122 313,115 313,107 320,107 328,107 335,107 343,107 343,100 350,100 358,100 365,100" fill="none" stroke="#176b87" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="505,100 513,100 520,100 528,100 528,175 535,160 543,150 543,186 550,175 558,167 558,190 558,209 565,200 573,192 573,207 573,220 580,212 580,224 588,217 595,211 603,205 603,214 610,209 610,217 610,225 618,220 625,215 633,211 633,218 640,214 640,220 640,226 648,222 655,218 655,224 655,229 655,233 655,238 663,234 663,238 670,235 670,239 678,240 685,236 693,233 693,237 700,234 708,231 708,235 708,238 715,235 715,238 723,236 730,236 730,239 738,237 745,234 753,232 753,235 760,233 768,231 768,233 775,231 775,234 775,236 775,239 775,241 783,239 783,241 790,239 798,237 798,240 798,242 798,244 798,246 805,244 805,246 805,248 805,250" fill="none" stroke="#176b87" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="30" y="453" font-size="11">Source: CI run 48406646054; dashed lines: chance ROC / prevalence PR</text>
+</g>
+</svg>
