@@ -52,6 +52,11 @@ def extract_stability(stream: TextIO, *, minimum_days: int = 2) -> ActivityStabi
     if type(minimum_days) is not int or minimum_days < 2:
         raise ValueError("minimum_days must be an integer of at least two")
     observed, complete, best = longest_complete_run(stream)
+    return stability_from_run(observed, complete, best, minimum_days=minimum_days)
+
+
+def stability_from_run(observed, complete, best, *, minimum_days):
+    """Compute features from an internally validated contiguous hourly run."""
     d = len(best)
     if d < minimum_days:
         return ActivityStability(observed, complete, d, None, None)
