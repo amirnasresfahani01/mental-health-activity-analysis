@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic label permutation null distribution</title>
+<desc id="desc">199 artificial label permutations, observed AUC 0.613125, p-value 0.07.</desc>
+<rect width="720" height="420" fill="#ffffff"/>
+<g font-family="sans-serif" fill="#172b42">
+<text x="48" y="38" font-size="22" font-weight="bold">Synthetic label permutation</text>
+<text x="48" y="64" font-size="14">199 permutations | Artificial data only | p = 0.07</text>
+<path d="M64 330.00 H664" stroke="#dce4ec"/>
+<text x="54" y="334.00" text-anchor="end" font-size="12">0</text>
+<path d="M64 300.00 H664" stroke="#dce4ec"/>
+<text x="54" y="304.00" text-anchor="end" font-size="12">10</text>
+<path d="M64 270.00 H664" stroke="#dce4ec"/>
+<text x="54" y="274.00" text-anchor="end" font-size="12">20</text>
+<path d="M64 240.00 H664" stroke="#dce4ec"/>
+<text x="54" y="244.00" text-anchor="end" font-size="12">30</text>
+<path d="M64 210.00 H664" stroke="#dce4ec"/>
+<text x="54" y="214.00" text-anchor="end" font-size="12">40</text>
+<path d="M64 180.00 H664" stroke="#dce4ec"/>
+<text x="54" y="184.00" text-anchor="end" font-size="12">50</text>
+<path d="M64 150.00 H664" stroke="#dce4ec"/>
+<text x="54" y="154.00" text-anchor="end" font-size="12">60</text>
+<path d="M64 120.00 H664" stroke="#dce4ec"/>
+<text x="54" y="124.00" text-anchor="end" font-size="12">70</text>
+<path d="M64 90.00 H664" stroke="#dce4ec"/>
+<text x="54" y="94.00" text-anchor="end" font-size="12">80</text>
+<rect x="65" y="330.00" width="58" height="0.00" fill="#477cae"/>
+<rect x="125" y="330.00" width="58" height="0.00" fill="#477cae"/>
+<rect x="185" y="315.00" width="58" height="15.00" fill="#477cae"/>
+<text x="214" y="308.00" text-anchor="middle" font-size="12">5</text>
+<rect x="245" y="219.00" width="58" height="111.00" fill="#477cae"/>
+<text x="274" y="212.00" text-anchor="middle" font-size="12">37</text>
+<rect x="305" y="132.00" width="58" height="198.00" fill="#477cae"/>
+<text x="334" y="125.00" text-anchor="middle" font-size="12">66</text>
+<rect x="365" y="111.00" width="58" height="219.00" fill="#477cae"/>
+<text x="394" y="104.00" text-anchor="middle" font-size="12">73</text>
+<rect x="425" y="276.00" width="58" height="54.00" fill="#477cae"/>
+<text x="454" y="269.00" text-anchor="middle" font-size="12">18</text>
+<rect x="485" y="330.00" width="58" height="0.00" fill="#477cae"/>
+<rect x="545" y="330.00" width="58" height="0.00" fill="#477cae"/>
+<rect x="605" y="330.00" width="58" height="0.00" fill="#477cae"/>
+<path d="M431.88 86 V330" stroke="#b94b32" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="439.88" y="84" font-size="12" fill="#b94b32">Observed AUC</text>
+<text x="64" y="350" text-anchor="middle" font-size="12">0.0</text>
+<text x="184" y="350" text-anchor="middle" font-size="12">0.2</text>
+<text x="304" y="350" text-anchor="middle" font-size="12">0.4</text>
+<text x="424" y="350" text-anchor="middle" font-size="12">0.6</text>
+<text x="544" y="350" text-anchor="middle" font-size="12">0.8</text>
+<text x="664" y="350" text-anchor="middle" font-size="12">1.0</text>
+<text x="364" y="380" text-anchor="middle" font-size="14">ROC AUC</text>
+</g>
+</svg>

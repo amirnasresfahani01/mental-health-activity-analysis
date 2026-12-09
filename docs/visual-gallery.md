@@ -77,3 +77,9 @@ From the [reviewed CI snapshot](verified-synthetic-ml.md), the five-bin count-we
 ![Ten-seed evaluation](assets/verified-seed-sensitivity.svg)
 
 See the [reviewed report](verified-seed-sensitivity.md) for all ten seeds and both runner snapshots. Spread is descriptive, not confidence intervals. The figure uses a common 0–1 vertical scale. Regenerate with `python -B -m examples.generate_seed_report`.
+
+## Verified synthetic label permutation
+
+[Statistical report](verified-label-permutation.md) — artificial participants only; p = 0.07.
+
+![Synthetic null distribution](assets/verified-label-permutation.svg)
