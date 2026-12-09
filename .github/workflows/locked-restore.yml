@@ -52,5 +52,8 @@ jobs:
         run: uv run --no-sync python -c "import pathlib, subprocess; actual = pathlib.Path('uv.lock').read_bytes(); expected = subprocess.check_output(['git', 'cat-file', 'blob', 'HEAD:uv.lock']); assert actual == expected, 'Lockfile checkout differs from committed bytes'; print('Lockfile bytes match committed blob')"
       - name: Measure synthetic feature extraction
         run: uv run --no-sync python -B -m benchmarks.feature_benchmark --days 30 --repeats 3
+      - name: Measure larger synthetic workload
+        if: github.event_name == 'pull_request' && github.head_ref == 'engineering/feature-scaling-benchmark' && matrix.os == 'ubuntu-24.04'
+        run: uv run --no-sync python -B -m benchmarks.feature_benchmark --days 180 --repeats 3
       - name: Confirm no tracked files changed
         run: git diff --exit-code
