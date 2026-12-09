@@ -55,5 +55,7 @@ jobs:
       - name: Measure larger synthetic workload
         if: github.event_name == 'pull_request' && github.head_ref == 'engineering/feature-scaling-benchmark' && matrix.os == 'ubuntu-24.04'
         run: uv run --no-sync python -B -m benchmarks.feature_benchmark --days 180 --repeats 3
+      - name: Evaluate overlapping synthetic classification fixture
+        run: uv run --no-sync python -B -m examples.synthetic_probability_evaluation
       - name: Confirm no tracked files changed
         run: git diff --exit-code
