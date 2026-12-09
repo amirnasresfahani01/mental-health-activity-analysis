@@ -9,6 +9,7 @@ from src.synthetic_logistic import BinaryMetrics, binary_metrics, fit_logistic
 from src.training_preprocessing import fit_preprocessor
 from src.probability_metrics import ProbabilityMetrics, probability_metrics, sigmoid
 from src.ranking_curves import RankingCurves, ranking_curves
+from src.coefficient_stability import CoefficientSummary, summarize_coefficients
 
 
 def participant_folds(rows, *, folds=5, seed=42):
@@ -48,10 +49,12 @@ class CrossValidationResult:
     logistic_probability: ProbabilityMetrics
     prevalence_probability: ProbabilityMetrics
     logistic_curves: RankingCurves | None = None
+    coefficient_stability: tuple[CoefficientSummary, ...] | None = None
 
 
 def evaluate_cross_validation(rows: Iterable[tuple[str, int, SyntheticFeatures]],
-                              *, folds=5, seed=42, include_synthetic_curves=False) -> CrossValidationResult:
+                              *, folds=5, seed=42, include_synthetic_curves=False,
+                              include_synthetic_coefficients=False) -> CrossValidationResult:
     """Refit preprocessing and fixed logistic model independently per fold.
 
     Returns aggregate metrics only, not participant IDs or predictions.
@@ -68,10 +71,13 @@ def evaluate_cross_validation(rows: Iterable[tuple[str, int, SyntheticFeatures]]
     pooled_y, pooled_majority, pooled_logistic = [], [], []
     majority_metrics, logistic_metrics = [], []
     scores, prevalence_scores = [], []
+    coefficients = []
     for split in splits:
         pre = fit_preprocessor(((i, records[i][1]) for i in split.train), split)
         y = [records[i][0] for i in split.train]
         beta = fit_logistic([pre.transform(records[i][1]) for i in split.train], y)
+        if include_synthetic_coefficients:
+            coefficients.append((pre.names, beta[1:]))
         truth = [records[i][0] for i in split.test]
         baseline = [int(2*sum(y) > len(y))] * len(truth)
         logits = [beta[0] + sum(b*v for b,v in zip(
@@ -90,4 +96,5 @@ def evaluate_cross_validation(rows: Iterable[tuple[str, int, SyntheticFeatures]]
                                  binary_metrics(pooled_y, pooled_logistic),
                                  probability_metrics(pooled_y, scores),
                                  probability_metrics(pooled_y, prevalence_scores),
-                                 ranking_curves(pooled_y, scores) if include_synthetic_curves else None)
+                                 ranking_curves(pooled_y, scores) if include_synthetic_curves else None,
+                                 summarize_coefficients(coefficients) if include_synthetic_coefficients else None)
