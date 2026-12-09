@@ -1,0 +1,5 @@
+# Synthetic feature extraction benchmark
+
+Compare the five-pass reference and single-pass adapter on the same deterministic temporary CSV. The default workload is 30 complete days (43,200 minute rows), three timed repeats per method after warmup, alternating method order. Every run must exactly match all 15 reference fields. Memory is measured separately using tracemalloc, not total process RSS or native NumPy allocations. CSV generation and hashing are outside timed runs; file opening and parsing are included. Input may be cached by the operating system. Results describe the particular runner, not production throughput or clinical performance. Cost is unknown, not assumed zero.
+
+Run `uv run --no-sync python -B -m benchmarks.feature_benchmark --days 30 --repeats 3`. The locked CI runs this command on both supported operating systems. JSON records actual revision, environment, input fingerprint, timing, throughput and traced peak. No human recordings are used. No measured improvement is claimed until CI results have been reviewed.
