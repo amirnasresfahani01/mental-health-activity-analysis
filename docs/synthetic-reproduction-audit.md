@@ -13,5 +13,16 @@ Run in the existing locked environment:
 `uv run --no-sync python -B -m examples.audit_synthetic_reproduction`.
 
 The audit is executed in locked CI on both systems. A mismatch fails execution;
-snapshots are never rewritten automatically. Results pending verified CI.
+snapshots are never rewritten automatically. The first audit passed on both systems in [CI run 48458627588](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48458627588), head `84480ea97a1b1fa0108661045e97ca2eea90f95f`: 236 tests per OS and all 13 comparisons per OS passed; maximum difference 5.551115123125783e-17.
 Only fabricated input is used. No new dependencies.
+
+## Consolidated CI execution
+
+The audit now computes each of the seven experiments once and emits their
+original aggregate JSON payloads after all snapshot comparisons succeed.
+The baseline retains optional curves, coefficients and permutation importance
+in the emitted payload; only the historical baseline subset is compared.
+Individual example commands remain available. Full tests, fresh locked
+restore, lockfile parity and benchmarks remain enabled. This removes seven
+redundant experiment invocations per runner, not scientific checks. Actual
+runtime improvement is pending CI measurement; no cost savings are claimed.
