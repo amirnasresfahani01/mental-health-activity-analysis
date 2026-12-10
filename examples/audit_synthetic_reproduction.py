@@ -49,9 +49,12 @@ def load(name):
     return json.loads((DOCS / name).read_text(encoding="utf-8"))
 
 
-def audit():
+def audit(*, emit_evidence=False):
     rows = overlapping_rows()
-    baseline = asdict(evaluate_cross_validation(rows))
+    full_baseline = asdict(evaluate_cross_validation(
+        rows, include_synthetic_curves=True, include_synthetic_coefficients=True,
+        include_synthetic_permutations=True))
+    baseline = full_baseline
     old = load("verified-synthetic-ml.json")
     # Historical baseline predates optional curves and explanation fields.
     baseline = {k: v for k, v in baseline.items() if k not in
@@ -75,12 +78,17 @@ def audit():
         ("noise", noise, list(robustness["noise"].values())),
         ("refit_bootstrap", refit, list(load("verified-refit-bootstrap.json").values())),
     )
-    return {"synthetic_reproduction_audit": [
+    summary = {"synthetic_reproduction_audit": [
         {"experiment": name, "snapshots": len(snapshots),
          "max_absolute_difference": max(compare(actual, snapshot, name)
                                         for snapshot in snapshots)}
         for name, actual, snapshots in comparisons], "absolute_tolerance": TOLERANCE}
+    if emit_evidence:
+        for payload in (full_baseline, seed, perm, conditional, missing, noise,
+                        {"refit_bootstrap": refit}):
+            print(json.dumps(payload, sort_keys=True, allow_nan=False))
+    return summary
 
 
 if __name__ == "__main__":
-    print(json.dumps(audit(), sort_keys=True, allow_nan=False))
+    print(json.dumps(audit(emit_evidence=True), sort_keys=True, allow_nan=False))
