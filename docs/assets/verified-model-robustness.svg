@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic model robustness</title>
+<desc id="desc">Missingness and noise stress profiles; artificial data only.</desc>
+<rect width="960" height="650" fill="#ffffff"/>
+<g font-family="sans-serif" fill="#172b42">
+<text x="40" y="35" font-size="24" font-weight="bold">Synthetic model robustness</text>
+<text x="40" y="60" font-size="14">80 artificial participants | Fixed fold models | Descriptive means</text>
+<text x="80" y="93" font-size="16" font-weight="bold">Missing fraction: Discrimination</text>
+<path d="M80 280.00 h350" stroke="#dce4ec"/>
+<text x="72" y="284.00" text-anchor="end" font-size="11">0.400</text>
+<path d="M80 236.25 h350" stroke="#dce4ec"/>
+<text x="72" y="240.25" text-anchor="end" font-size="11">0.475</text>
+<path d="M80 192.50 h350" stroke="#dce4ec"/>
+<text x="72" y="196.50" text-anchor="end" font-size="11">0.550</text>
+<path d="M80 148.75 h350" stroke="#dce4ec"/>
+<text x="72" y="152.75" text-anchor="end" font-size="11">0.625</text>
+<path d="M80 105.00 h350" stroke="#dce4ec"/>
+<text x="72" y="109.00" text-anchor="end" font-size="11">0.700</text>
+<path d="M80 221.67 h350" stroke="#9a5b18" stroke-dasharray="5 4"/>
+<polyline points="80.00,155.68 115.00,161.34 167.50,176.41 255.00,198.09 430.00,221.67" fill="none" stroke="#316fa5" stroke-width="2.5"/>
+<circle cx="80.00" cy="155.68" r="3.5" fill="#316fa5"/>
+<circle cx="115.00" cy="161.34" r="3.5" fill="#316fa5"/>
+<circle cx="167.50" cy="176.41" r="3.5" fill="#316fa5"/>
+<circle cx="255.00" cy="198.09" r="3.5" fill="#316fa5"/>
+<circle cx="430.00" cy="221.67" r="3.5" fill="#316fa5"/>
+<polyline points="80.00,144.27 115.00,147.14 167.50,157.29 255.00,179.81 430.00,221.67" fill="none" stroke="#168375" stroke-width="2.5"/>
+<circle cx="80.00" cy="144.27" r="3.5" fill="#168375"/>
+<circle cx="115.00" cy="147.14" r="3.5" fill="#168375"/>
+<circle cx="167.50" cy="157.29" r="3.5" fill="#168375"/>
+<circle cx="255.00" cy="179.81" r="3.5" fill="#168375"/>
+<circle cx="430.00" cy="221.67" r="3.5" fill="#168375"/>
+<text x="80.00" y="299" text-anchor="middle" font-size="11">0</text>
+<text x="115.00" y="299" text-anchor="middle" font-size="11">0.1</text>
+<text x="167.50" y="299" text-anchor="middle" font-size="11">0.25</text>
+<text x="255.00" y="299" text-anchor="middle" font-size="11">0.5</text>
+<text x="430.00" y="299" text-anchor="middle" font-size="11">1</text>
+<text x="80" y="348" font-size="16" font-weight="bold">Missing fraction: Probability error</text>
+<path d="M80 535.00 h350" stroke="#dce4ec"/>
+<text x="72" y="539.00" text-anchor="end" font-size="11">0.200</text>
+<path d="M80 491.25 h350" stroke="#dce4ec"/>
+<text x="72" y="495.25" text-anchor="end" font-size="11">0.220</text>
+<path d="M80 447.50 h350" stroke="#dce4ec"/>
+<text x="72" y="451.50" text-anchor="end" font-size="11">0.240</text>
+<path d="M80 403.75 h350" stroke="#dce4ec"/>
+<text x="72" y="407.75" text-anchor="end" font-size="11">0.260</text>
+<path d="M80 360.00 h350" stroke="#dce4ec"/>
+<text x="72" y="364.00" text-anchor="end" font-size="11">0.280</text>
+<path d="M80 425.63 h350" stroke="#9a5b18" stroke-dasharray="5 4"/>
+<polyline points="80.00,451.18 115.00,449.12 167.50,442.97 255.00,435.52 430.00,425.34" fill="none" stroke="#316fa5" stroke-width="2.5"/>
+<circle cx="80.00" cy="451.18" r="3.5" fill="#316fa5"/>
+<circle cx="115.00" cy="449.12" r="3.5" fill="#316fa5"/>
+<circle cx="167.50" cy="442.97" r="3.5" fill="#316fa5"/>
+<circle cx="255.00" cy="435.52" r="3.5" fill="#316fa5"/>
+<circle cx="430.00" cy="425.34" r="3.5" fill="#316fa5"/>
+<text x="80.00" y="554" text-anchor="middle" font-size="11">0</text>
+<text x="115.00" y="554" text-anchor="middle" font-size="11">0.1</text>
+<text x="167.50" y="554" text-anchor="middle" font-size="11">0.25</text>
+<text x="255.00" y="554" text-anchor="middle" font-size="11">0.5</text>
+<text x="430.00" y="554" text-anchor="middle" font-size="11">1</text>
+<text x="540" y="93" font-size="16" font-weight="bold">Noise amplitude: Discrimination</text>
+<path d="M540 280.00 h350" stroke="#dce4ec"/>
+<text x="532" y="284.00" text-anchor="end" font-size="11">0.400</text>
+<path d="M540 236.25 h350" stroke="#dce4ec"/>
+<text x="532" y="240.25" text-anchor="end" font-size="11">0.475</text>
+<path d="M540 192.50 h350" stroke="#dce4ec"/>
+<text x="532" y="196.50" text-anchor="end" font-size="11">0.550</text>
+<path d="M540 148.75 h350" stroke="#dce4ec"/>
+<text x="532" y="152.75" text-anchor="end" font-size="11">0.625</text>
+<path d="M540 105.00 h350" stroke="#dce4ec"/>
+<text x="532" y="109.00" text-anchor="end" font-size="11">0.700</text>
+<path d="M540 221.67 h350" stroke="#9a5b18" stroke-dasharray="5 4"/>
+<polyline points="540.00,155.68 583.75,155.82 627.50,156.99 715.00,161.91 890.00,176.84" fill="none" stroke="#316fa5" stroke-width="2.5"/>
+<circle cx="540.00" cy="155.68" r="3.5" fill="#316fa5"/>
+<circle cx="583.75" cy="155.82" r="3.5" fill="#316fa5"/>
+<circle cx="627.50" cy="156.99" r="3.5" fill="#316fa5"/>
+<circle cx="715.00" cy="161.91" r="3.5" fill="#316fa5"/>
+<circle cx="890.00" cy="176.84" r="3.5" fill="#316fa5"/>
+<polyline points="540.00,144.27 583.75,147.34 627.50,150.95 715.00,160.26 890.00,174.58" fill="none" stroke="#168375" stroke-width="2.5"/>
+<circle cx="540.00" cy="144.27" r="3.5" fill="#168375"/>
+<circle cx="583.75" cy="147.34" r="3.5" fill="#168375"/>
+<circle cx="627.50" cy="150.95" r="3.5" fill="#168375"/>
+<circle cx="715.00" cy="160.26" r="3.5" fill="#168375"/>
+<circle cx="890.00" cy="174.58" r="3.5" fill="#168375"/>
+<text x="540.00" y="299" text-anchor="middle" font-size="11">0</text>
+<text x="583.75" y="299" text-anchor="middle" font-size="11">0.25</text>
+<text x="627.50" y="299" text-anchor="middle" font-size="11">0.5</text>
+<text x="715.00" y="299" text-anchor="middle" font-size="11">1</text>
+<text x="890.00" y="299" text-anchor="middle" font-size="11">2</text>
+<text x="540" y="348" font-size="16" font-weight="bold">Noise amplitude: Probability error</text>
+<path d="M540 535.00 h350" stroke="#dce4ec"/>
+<text x="532" y="539.00" text-anchor="end" font-size="11">0.200</text>
+<path d="M540 491.25 h350" stroke="#dce4ec"/>
+<text x="532" y="495.25" text-anchor="end" font-size="11">0.220</text>
+<path d="M540 447.50 h350" stroke="#dce4ec"/>
+<text x="532" y="451.50" text-anchor="end" font-size="11">0.240</text>
+<path d="M540 403.75 h350" stroke="#dce4ec"/>
+<text x="532" y="407.75" text-anchor="end" font-size="11">0.260</text>
+<path d="M540 360.00 h350" stroke="#dce4ec"/>
+<text x="532" y="364.00" text-anchor="end" font-size="11">0.280</text>
+<path d="M540 425.63 h350" stroke="#9a5b18" stroke-dasharray="5 4"/>
+<polyline points="540.00,451.18 583.75,450.04 627.50,448.06 715.00,441.66 890.00,420.18" fill="none" stroke="#316fa5" stroke-width="2.5"/>
+<circle cx="540.00" cy="451.18" r="3.5" fill="#316fa5"/>
+<circle cx="583.75" cy="450.04" r="3.5" fill="#316fa5"/>
+<circle cx="627.50" cy="448.06" r="3.5" fill="#316fa5"/>
+<circle cx="715.00" cy="441.66" r="3.5" fill="#316fa5"/>
+<circle cx="890.00" cy="420.18" r="3.5" fill="#316fa5"/>
+<text x="540.00" y="554" text-anchor="middle" font-size="11">0</text>
+<text x="583.75" y="554" text-anchor="middle" font-size="11">0.25</text>
+<text x="627.50" y="554" text-anchor="middle" font-size="11">0.5</text>
+<text x="715.00" y="554" text-anchor="middle" font-size="11">1</text>
+<text x="890.00" y="554" text-anchor="middle" font-size="11">2</text>
+<text x="80" y="625" font-size="13" fill="#316fa5">Blue: AUC / Brier (bottom)</text>
+<text x="350" y="625" font-size="13" fill="#168375">Green: AP</text>
+<text x="550" y="625" font-size="13" fill="#9a5b18">Dashed: reference</text>
+</g>
+</svg>
