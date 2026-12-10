@@ -6,6 +6,33 @@ A research-oriented project on physical activity and mental health, designed for
 
 [![Repository checks](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml) [![Locked environment restore](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml)
 
+## Research evidence at a glance
+
+| Track | Verified evidence | Scope |
+| --- | --- | --- |
+| Human-data exploration | [Depresjon aggregate report](docs/depresjon-aggregate-report.md) | Historical exploratory group comparison; no adjusted or diagnostic findings |
+| Feature engineering | [Feature scaling benchmark](docs/verified-feature-scaling.md) | Artificial recordings; up to 5.29x speedup on the reported workload |
+| Synthetic ML | [Integrated evidence summary](docs/comprehensive-synthetic-ml-report.md) | 80 fabricated vectors; fixed participant-aware evaluation |
+| Statistical checks | [Permutation test](docs/verified-label-permutation.md) · [Conditional bootstrap](docs/verified-participant-bootstrap.md) · [Grouped full refit](docs/verified-refit-bootstrap.md) | Artificial data; descriptive uncertainty, not clinical validation |
+| Robustness | [Missingness and noise](docs/verified-model-robustness.md) | Validation-only synthetic stress tests |
+
+**Verified engineering checkpoint:** 233 tests passed on each of Windows 2025 and Ubuntu 24.04 in [locked CI run 48448362561](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48448362561) at PR head `9887cec05b3e68188d5bc67c596d76fc19c9bfb6`. This is a historical checkpoint, not a live test counter.
+
+### Synthetic evaluation highlights
+
+| Metric | Value |
+| --- | ---: |
+| ROC AUC | 0.613125 |
+| Average precision | 0.632685 |
+| Brier score | 0.238319 |
+| Label permutation p-value | 0.07 |
+
+The permutation result does not cross the conventional 0.05 reference threshold. The grouped full-refit AUC percentile spread is 0.371469–0.740328; it is not a coverage-validated confidence interval. None of these synthetic metrics establishes performance on people.
+
+[Read the complete evidence summary](docs/comprehensive-synthetic-ml-report.md) · [Explore all figures](docs/visual-gallery.md)
+
+![Synthetic robustness profiles: missingness and standardized noise](docs/assets/verified-model-robustness.svg)
+
 ## Research question
 
 How do daily motor activity patterns differ between individuals with depression and healthy controls?
@@ -124,6 +151,8 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Verified feature benchmark](docs/verified-feature-benchmark.md): 4.66–5.22x speedup on a synthetic 43,200-row workload with exact output parity.
 - [Verified feature scaling](docs/verified-feature-scaling.md): 259,200 synthetic rows, 5.29x speedup with exact parity on one Ubuntu runner.
 - [Verified synthetic ML evaluation](docs/verified-synthetic-ml.md): overlapping artificial vectors, modest discrimination and documented errors.
+- [Integrated synthetic ML evidence](docs/comprehensive-synthetic-ml-report.md)
+- [Research evidence navigation](docs/research-evidence-index.md)
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity
