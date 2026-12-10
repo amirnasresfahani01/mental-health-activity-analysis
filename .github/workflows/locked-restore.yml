@@ -69,5 +69,7 @@ jobs:
         run: uv run --no-sync python -B -m examples.synthetic_feature_noise
       - name: Evaluate grouped synthetic full-refit bootstrap
         run: uv run --no-sync python -B -m examples.synthetic_refit_bootstrap
+      - name: Audit historical synthetic reproduction
+        run: uv run --no-sync python -B -m examples.audit_synthetic_reproduction
       - name: Confirm no tracked files changed
         run: git diff --exit-code
