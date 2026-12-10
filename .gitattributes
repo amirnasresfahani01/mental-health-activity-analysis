@@ -4,3 +4,4 @@ uv.lock text eol=lf
 # Preserve deterministic generated SVG bytes on Windows and Linux.
 /docs/assets/verified-label-permutation.svg text eol=lf
 /docs/assets/verified-participant-bootstrap.svg text eol=lf
+/docs/assets/verified-model-robustness.svg text eol=lf
