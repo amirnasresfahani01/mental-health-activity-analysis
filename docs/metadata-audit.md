@@ -31,3 +31,16 @@ The current function reports marginal overlap, not joint overlap or statistical
 power. It accepts categorical strings; continuous-variable feasibility
 requires a separately specified procedure. The module does not automatically
 freeze the protocol or authorize publishing any human-data results.
+
+## Policy and input boundary
+
+Policies require immutable frozensets of canonical string codes. Membership
+identifiers must be nonempty canonical strings; identifiers are never silently
+trimmed or coerced. Field values are trimmed before classification as in the
+original contract. Unknown codes, invalid policy objects and incomplete linkage
+fail closed. The audit accesses only the identifier and explicitly approved
+fields, and the synthetic guarded-row test checks this boundary.
+
+The output includes category codes and counts, not individual records.
+It remains private even if identifiers are absent. These safeguards cannot
+verify the publisher's definitions or replace local scientific review.

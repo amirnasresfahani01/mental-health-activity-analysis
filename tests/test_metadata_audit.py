@@ -45,3 +45,29 @@ class MetadataAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit_metadata([], membership=self.members,
                            policies={"activity": self.policy["age"]})
+
+    def test_policy_requires_immutable_sets(self):
+        for codes in ({"A"}, ["A"], "A"):
+            with self.subTest(kind=type(codes).__name__), self.assertRaises(ValueError):
+                FieldPolicy(codes, frozenset({""}))
+
+    def test_invalid_membership_identifiers(self):
+        for key in ("", " ", " padded ", 1):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "canonical"):
+                audit_metadata([], membership={key: "condition", "b": "control"},
+                               policies=self.policy)
+
+    def test_invalid_policy_type(self):
+        with self.assertRaisesRegex(ValueError, "FieldPolicy"):
+            audit_metadata([], membership=self.members, policies={"age": {"A"}})
+
+    def test_outcome_blind_access(self):
+        class GuardedRow(dict):
+            def get(self, key, default=None):
+                if key not in ("number", "age"):
+                    raise AssertionError("Unexpected field access")
+                return super().get(key, default)
+        rows = [GuardedRow(number="synthetic-a", age=" A ", activity=object()),
+                GuardedRow(number="synthetic-b", age="A", activity=object())]
+        result = audit_metadata(iter(rows), membership=self.members, policies=self.policy)
+        self.assertEqual(result["fields"]["age"]["overlap_categories"], ["A"])
