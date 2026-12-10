@@ -1,0 +1,18 @@
+# Research evidence index
+
+This index separates verified engineering demonstrations from exploratory human-data evidence. It is not a clinical validation report.
+
+| Question | Evidence | Status |
+| --- | --- | --- |
+| Where did the dataset come from? | [Provenance](../data/README.md) | Artifact documented; local handling only |
+| What human-data results are available? | [Aggregate report](depresjon-aggregate-report.md) | Historical exploratory comparison |
+| What is the next scientific gate? | [Next task](NEXT_TASK.md) · [Feasibility protocol](covariate-feasibility-protocol.md) | Pending local outcome-blind review |
+| How does feature extraction scale? | [Benchmark](verified-feature-benchmark.md) · [Scaling](verified-feature-scaling.md) | Verified synthetic workloads |
+| What does the synthetic model achieve? | [Baseline](verified-synthetic-ml.md) · [Seed sensitivity](verified-seed-sensitivity.md) | Artificial vectors only |
+| Is the synthetic signal distinguishable from the permutation null? | [Label permutation](verified-label-permutation.md) | p = 0.07; no claim of significance at 0.05 |
+| How uncertain are the synthetic metrics? | [Conditional bootstrap](verified-participant-bootstrap.md) · [Grouped full refit](verified-refit-bootstrap.md) | Descriptive percentile spreads |
+| How does synthetic input corruption affect results? | [Robustness](verified-model-robustness.md) | Fixed-model validation stress |
+| How can the experiments be reproduced? | [Integrated report](comprehensive-synthetic-ml-report.md) · [Setup](../README.md#initial-setup) | Locked environment and source CI references |
+| Where are figures collected? | [Visual gallery](visual-gallery.md) | Reviewed technical artifacts |
+
+Human recordings, participant-level derivatives and private audit logs must remain in approved local storage. Do not treat successful CI or synthetic experiments as evidence of clinical utility. Independent scientific review, adjusted analysis and external validation remain pending.
