@@ -26,7 +26,7 @@ Estimate an exploratory conditional association between cohort membership and pa
 1. Confirm archive checksum and one-to-one metadata linkage using the existing reproduction implementation.
 2. In approved local storage, verify field definitions and missing-value conventions with publisher documentation.
 3. Examine availability, marginal distributions and overlap by cohort without inspecting activity outcomes.
-4. Specify category encoding and reference levels; check design rank, sparse categories and residual degrees of freedom before fitting.
+4. Specify category encoding and reference levels; check design rank, sparse categories and residual degrees of freedom before fitting. The [design screen](design-feasibility.md#optional-joint-cell-support-screen) supports a prespecified per-cohort minimum within shared joint strata; the actual threshold remains undecided pending outcome-blind review.
 5. Predefine complete-case eligibility. Compare the unadjusted contrast in the eligible complete-case sample with the original unadjusted reference to distinguish sample selection from model adjustment.
 6. If comparable coding, overlap or sufficient sample support cannot be established, omit the adjusted estimate rather than silently changing the model.
 
