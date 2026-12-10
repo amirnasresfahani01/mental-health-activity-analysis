@@ -89,3 +89,9 @@ See the [reviewed report](verified-seed-sensitivity.md) for all ten seeds and bo
 [Report and limitations](verified-participant-bootstrap.md) — artificial participants only.
 
 ![Conditional bootstrap intervals](assets/verified-participant-bootstrap.svg)
+
+## Verified synthetic model robustness
+
+[Stress test report](verified-model-robustness.md) — artificial participants only.
+
+![Synthetic robustness profiles](assets/verified-model-robustness.svg)
