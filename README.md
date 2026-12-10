@@ -166,7 +166,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 
 ## Licence and citation
 
-A software licence has not yet been selected. Dataset usage terms are separate from any future software licence. Formal dataset citation and citation metadata will be added after verification.
+A software licence has not yet been selected. Dataset usage terms are separate from any future software licence. Repository citation metadata is provided in [CITATION.cff](CITATION.cff). Cite the exact software revision used. For the source dataset and original dataset paper, see [data provenance](data/README.md) and the [aggregate report](docs/depresjon-aggregate-report.md).
 
 ## Maintainer
 
