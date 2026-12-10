@@ -23,6 +23,8 @@ threshold or a power calculation. Define a separate disclosure rule, estimand
 and uncertainty method before any subgroup analysis. No subgroup results are
 authorized here.
 
+The [synthetic-tested diagnosis screen](diagnosis-feasibility.md) is available for future authorized local review. It does not replace these gates or approve publication.
+
 ## Private review record
 
 Use a private local copy of the following fields; never commit completed records:
