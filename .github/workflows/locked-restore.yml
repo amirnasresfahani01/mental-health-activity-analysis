@@ -67,5 +67,7 @@ jobs:
         run: uv run --no-sync python -B -m examples.synthetic_missingness_stress
       - name: Evaluate synthetic validation feature noise
         run: uv run --no-sync python -B -m examples.synthetic_feature_noise
+      - name: Evaluate grouped synthetic full-refit bootstrap
+        run: uv run --no-sync python -B -m examples.synthetic_refit_bootstrap
       - name: Confirm no tracked files changed
         run: git diff --exit-code
