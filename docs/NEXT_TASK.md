@@ -18,3 +18,5 @@ and device-clock settings remain limitations.
 
 Keep human data, participant derivatives and private audit logs in approved
 local storage. Public CI uses synthetic input.
+
+Use the [local scientific readiness checklist](local-scientific-readiness.md) to record the pending gates privately. This checklist does not authorize human-data execution or freeze the protocol.
