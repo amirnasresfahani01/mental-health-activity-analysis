@@ -40,6 +40,8 @@ The [outcome-blind diagnosis contrast screen](diagnosis-feasibility.md) supports
 
 A separate [synthetic exact-permutation reference](exact-contrast.md) illustrates discrete small-sample inference under exchangeability. It does not select a human-data uncertainty method or replace the disclosure gate.
 
+The [synthetic sensitivity and multiplicity references](contrast-sensitivity.md) illustrate single-participant deletion diagnostics and Holm familywise adjustment. Their human-data use, hypothesis family and missing-test policy remain pending a frozen plan. Deletion ranges are not confidence intervals and must not guide selective exclusion.
+
 ## Acceptance criteria
 
 - Document verified coding, availability and overlap privately.
