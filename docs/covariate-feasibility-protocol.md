@@ -38,6 +38,8 @@ Verify diagnosis definitions and available sample sizes before outcomes are exam
 
 The [outcome-blind diagnosis contrast screen](diagnosis-feasibility.md) supports a prespecified pair of condition-only categories and a separate control placeholder policy. Its actual thresholds, codebook and contrast remain pending local review; outputs are private.
 
+A separate [synthetic exact-permutation reference](exact-contrast.md) illustrates discrete small-sample inference under exchangeability. It does not select a human-data uncertainty method or replace the disclosure gate.
+
 ## Acceptance criteria
 
 - Document verified coding, availability and overlap privately.
