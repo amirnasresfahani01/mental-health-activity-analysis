@@ -153,6 +153,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Verified synthetic ML evaluation](docs/verified-synthetic-ml.md): overlapping artificial vectors, modest discrimination and documented errors.
 - [Integrated synthetic ML evidence](docs/comprehensive-synthetic-ml-report.md)
 - [Research evidence navigation](docs/research-evidence-index.md)
+- [Research readiness report](docs/research-readiness-report.md): verified engineering checkpoint and pending local scientific gates.
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity
