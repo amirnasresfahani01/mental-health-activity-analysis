@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this research prototype by repository URL and the exact commit used. Cite the Depresjon dataset separately as described in the aggregate report."
+title: "Mental Health & Activity Data Analysis"
+authors:
+  - family-names: "Nasr Esfahani"
+    given-names: "Amir"
+type: software
+repository-code: "https://github.com/amirnasresfahani01/mental-health-activity-analysis"
+url: "https://github.com/amirnasresfahani01/mental-health-activity-analysis"
