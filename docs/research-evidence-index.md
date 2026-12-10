@@ -13,6 +13,7 @@ This index separates verified engineering demonstrations from exploratory human-
 | How uncertain are the synthetic metrics? | [Conditional bootstrap](verified-participant-bootstrap.md) · [Grouped full refit](verified-refit-bootstrap.md) | Descriptive percentile spreads |
 | How does synthetic input corruption affect results? | [Robustness](verified-model-robustness.md) | Fixed-model validation stress |
 | How can the experiments be reproduced? | [Integrated report](comprehensive-synthetic-ml-report.md) · [Setup](../README.md#initial-setup) | Locked environment and source CI references |
+| Is the project ready for human-data adjusted analysis? | [Readiness report](research-readiness-report.md) · [Local gates](local-scientific-readiness.md) | Engineering verified; human-data gates pending |
 | Where are figures collected? | [Visual gallery](visual-gallery.md) | Reviewed technical artifacts |
 
 Human recordings, participant-level derivatives and private audit logs must remain in approved local storage. Do not treat successful CI or synthetic experiments as evidence of clinical utility. Independent scientific review, adjusted analysis and external validation remain pending.
