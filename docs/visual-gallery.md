@@ -95,3 +95,7 @@ See the [reviewed report](verified-seed-sensitivity.md) for all ten seeds and bo
 [Stress test report](verified-model-robustness.md) — artificial participants only.
 
 ![Synthetic robustness profiles](assets/verified-model-robustness.svg)
+
+## Integrated synthetic ML evidence
+
+[Comprehensive evidence summary](comprehensive-synthetic-ml-report.md) and [grouped full-refit bootstrap](verified-refit-bootstrap.md). Artificial data only.
