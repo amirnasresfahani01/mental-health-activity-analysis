@@ -36,6 +36,8 @@ Proposed reporting: coefficient in activity counts per minute, HC3 robust standa
 
 Verify diagnosis definitions and available sample sizes before outcomes are examined. Treat diagnostic categories as within-condition descriptive comparisons only unless a separate justified estimand is specified. The pooled reference does not establish a bipolar-specific effect. If a group has fewer than 10 eligible participants, withhold bootstrap intervals under the existing provisional guard; this is not a privacy guarantee or power calculation. Establish a separate disclosure review and minimum cell rule before any public subgroup reporting. No subgroup estimates are authorized by this draft.
 
+The [outcome-blind diagnosis contrast screen](diagnosis-feasibility.md) supports a prespecified pair of condition-only categories and a separate control placeholder policy. Its actual thresholds, codebook and contrast remain pending local review; outputs are private.
+
 ## Acceptance criteria
 
 - Document verified coding, availability and overlap privately.
