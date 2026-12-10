@@ -20,6 +20,19 @@ precision or valid inference. The exact overlap rule deliberately flags
 any complete case without a matching covariate combination in the other
 cohort. Failure does not justify automatic trimming or changing the estimand.
 
+## Optional joint-cell support screen
+
+Set `minimum_per_shared_stratum` to a positive integer before inspecting outcomes.
+The default of one preserves the earlier exact-overlap screen. For each shared
+joint age/gender combination, the screen flags a stratum if either cohort has
+fewer complete cases than the configured threshold. It reports the number of
+flagged shared strata and a failure reason without exposing their codes. For
+example, an invented design with one person per joint cell in one cohort and
+three in the other has exact overlap and can have full rank, yet fails a
+threshold of two. This threshold is not selected for Depresjon, and is not a
+power, inference, or privacy guarantee. Unshared strata continue to fail the
+original overlap gate. No automatic trimming, pooling or model selection.
+
 All results are private by default. Even aggregate counts may be sensitive.
 Passing the screen does not establish exchangeability or remove residual
 confounding. Review sparse strata, leverage, influence and uncertainty

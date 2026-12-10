@@ -34,10 +34,13 @@ def assess_design(rows: Iterable[Mapping[str, str]], *,
                   policies: Mapping[str, FieldPolicy],
                   references: Mapping[str, str],
                   minimum_per_group: int = 10,
-                  minimum_residual_df: int = 10) -> dict:
+                  minimum_residual_df: int = 10,
+                  minimum_per_shared_stratum: int = 1) -> dict:
     """Check a proposed additive indicator design, without reading outcomes.
 
     Thresholds are provisional screening rules, not power or privacy guarantees.
+    minimum_per_shared_stratum applies separately to each cohort in every
+    occupied shared joint category; 1 preserves the exact-overlap-only rule.
     Results are private. Passing checks does not justify causal interpretation.
     """
     if not policies or not set(policies) <= {"age", "gender"}:
@@ -47,7 +50,7 @@ def assess_design(rows: Iterable[Mapping[str, str]], *,
     ):
         raise ValueError("Specify a valid reference for every covariate")
     if any(type(n) is not int or n < 1
-           for n in (minimum_per_group, minimum_residual_df)):
+           for n in (minimum_per_group, minimum_residual_df, minimum_per_shared_stratum)):
         raise ValueError("Thresholds must be positive integers")
     # Retain only the explicit metadata inputs, never the outcome.
     fields = sorted(policies)
@@ -74,6 +77,10 @@ def assess_design(rows: Iterable[Mapping[str, str]], *,
     rank = _rank(matrix)
     shared = set(strata["condition"]) & set(strata["control"])
     supported = {g: sum(strata[g][s] for s in shared) for g in groups}
+    sparse_shared = sum(
+        any(strata[g][s] < minimum_per_shared_stratum for g in groups)
+        for s in shared
+    )
     residual_df = len(matrix) - rank
     reasons = []
     if any(complete[g] < minimum_per_group for g in groups):
@@ -82,6 +89,8 @@ def assess_design(rows: Iterable[Mapping[str, str]], *,
         reasons.append("no_joint_overlap")
     elif any(supported[g] != complete[g] for g in groups):
         reasons.append("incomplete_joint_overlap")
+    if sparse_shared:
+        reasons.append("sparse_shared_strata")
     if rank != columns:
         reasons.append("rank_deficient_design")
     if residual_df < minimum_residual_df:
@@ -93,6 +102,8 @@ def assess_design(rows: Iterable[Mapping[str, str]], *,
                            for g in groups},
         "jointly_supported_cases": supported,
         "shared_strata_count": len(shared),
+        "minimum_per_shared_stratum": minimum_per_shared_stratum,
+        "sparse_shared_strata_count": sparse_shared,
         "design_columns": columns,
         "design_rank": rank,
         "residual_df": residual_df,
