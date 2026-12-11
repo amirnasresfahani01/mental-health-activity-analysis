@@ -16,7 +16,7 @@ A research-oriented project on physical activity and mental health, designed for
 | Statistical checks | [Permutation test](docs/verified-label-permutation.md) · [Conditional bootstrap](docs/verified-participant-bootstrap.md) · [Grouped full refit](docs/verified-refit-bootstrap.md) | Artificial data; descriptive uncertainty, not clinical validation |
 | Robustness | [Missingness and noise](docs/verified-model-robustness.md) | Validation-only synthetic stress tests |
 
-**Verified engineering checkpoint:** 309 tests passed on each of Windows 2025 and Ubuntu 24.04 in [locked CI run 48872688242](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48872688242) at PR head `a1dec299e6376142e25db30ddf1ca256e26fa5d2`. This is a historical checkpoint, not a live test counter.
+**Verified engineering checkpoint:** 314 tests passed on each of Windows 2025 and Ubuntu 24.04 in [locked CI run 48900894864](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48900894864) at PR 73 head `1a935da9c28eb37c790042558e42c09e1af4942a`. Seven synthetic experiments matched 13 reference snapshots per OS. This is a historical checkpoint, not a live test counter.
 
 ### Synthetic evaluation highlights
 
@@ -100,16 +100,16 @@ docs/           Research protocol and technical documentation
 results/        Reviewed, non-sensitive outputs
 ```
 
-The initial environment is locked to CPython 3.12.14 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The latest Codex Cloud configuration restoration remains unverified. The streaming baseline uses the standard library; independent reproduction and the synthetic regression prototypes use the locked NumPy and pandas environment.
+The current environment is locked to CPython 3.12.16 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; initial fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The latest Codex Cloud configuration restoration remains unverified. The streaming baseline uses the standard library; independent reproduction and the synthetic regression prototypes use the locked NumPy and pandas environment.
 
 ### Initial setup
 
 From a clean checkout, using the official uv distribution (0.13.13 for the verified baseline):
 
 ```sh
-uv python install 3.12.14
+uv python install 3.12.16
 uv lock --check
-uv sync --locked --python 3.12.14 --no-python-downloads
+uv sync --locked --python 3.12.16 --no-python-downloads
 uv pip check
 uv run --no-sync python -B -m unittest discover -s tests -v
 ```
@@ -156,6 +156,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Research readiness report](docs/research-readiness-report.md): verified engineering checkpoint and pending local scientific gates.
 - [Integrated synthetic statistical review](docs/synthetic-statistical-review.md): diagnosis screening, exact contrast, deletion sensitivity and multiplicity.
 - [Engineering release candidate](docs/engineering-release-candidate.md): scope, verified baseline and outstanding gates.
+- [Dependency security audit](docs/dependency-security.md): exact locked PyPI versions checked against OSV.
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity
