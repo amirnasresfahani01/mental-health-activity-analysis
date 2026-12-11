@@ -15,6 +15,7 @@ class RegressionSummary:
     hc3_standard_errors: tuple[float, ...]
     max_leverage: float
     condition_number: float
+    hc3_covariance: tuple[tuple[float, ...], ...]
 
 
 def fit_hc3(design, outcome) -> RegressionSummary:
@@ -43,9 +44,11 @@ def fit_hc3(design, outcome) -> RegressionSummary:
     if np.any(1 - leverage <= 1e-10):
         raise ValueError("HC3 undefined for unit or near-unit leverage")
     scaled = inverse * (residual / (1 - leverage))
-    se = np.sqrt(np.sum(scaled * scaled, axis=1))
+    covariance = scaled @ scaled.T
+    se = np.sqrt(np.diag(covariance))
     condition = float(s[0] / s[-1])
-    if not np.isfinite(beta).all() or not np.isfinite(se).all() or not np.isfinite(condition):
+    if not np.isfinite(beta).all() or not np.isfinite(covariance).all() or not np.isfinite(se).all() or not np.isfinite(condition):
         raise ValueError("Nonfinite numerical result")
     return RegressionSummary(n, p, n-p, tuple(map(float, beta)),
-                             tuple(map(float, se)), float(leverage.max()), condition)
+                             tuple(map(float, se)), float(leverage.max()), condition,
+                             tuple(tuple(map(float, row)) for row in covariance))
