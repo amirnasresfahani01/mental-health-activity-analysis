@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic statistical sensitivity</title>
+<desc id="desc">Full contrasts, leave-one-person-out ranges, and raw and Holm adjusted p-values for three fabricated features.</desc>
+<rect width="760" height="340" rx="12" fill="#ffffff"/>
+<g font-family="sans-serif" fill="#172b42">
+<text x="24" y="32" font-size="21" font-weight="bold">Synthetic statistical review</text>
+<text x="24" y="54" font-size="12">Six invented participants | deletion ranges are not confidence intervals</text>
+<text x="24" y="92" font-size="12">Feature</text>
+<text x="190" y="92" font-size="12">Contrast (A minus B)</text>
+<text x="548" y="92" font-size="12">Raw p</text>
+<text x="642" y="92" font-size="12">Holm p</text>
+<path d="M400 102 V275" stroke="#a9b5c5" stroke-dasharray="4 4"/>
+<text x="24" y="134" font-size="13">Influential point</text>
+<line x1="340" x2="475" y1="130" y2="130" stroke="#537fae" stroke-width="5" stroke-linecap="round"/>
+<circle cx="430" cy="130" r="5" fill="#172b42"/>
+<text x="190" y="149" font-size="11">Range -2 to 2.5; full 1</text>
+<text x="548" y="134" font-size="13">1.00</text>
+<text x="642" y="134" font-size="13">1.00</text>
+<text x="24" y="192" font-size="13">Separated groups</text>
+<line x1="205" x2="235" y1="188" y2="188" stroke="#537fae" stroke-width="5" stroke-linecap="round"/>
+<circle cx="220" cy="188" r="5" fill="#172b42"/>
+<text x="190" y="207" font-size="11">Range -6.5 to -5.5; full -6</text>
+<text x="548" y="192" font-size="13">0.10</text>
+<text x="642" y="192" font-size="13">0.30</text>
+<text x="24" y="250" font-size="13">Constant feature</text>
+<line x1="400" x2="400" y1="246" y2="246" stroke="#537fae" stroke-width="5" stroke-linecap="round"/>
+<circle cx="400" cy="246" r="5" fill="#172b42"/>
+<text x="190" y="265" font-size="11">Range 0 to 0; full 0</text>
+<text x="548" y="250" font-size="13">1.00</text>
+<text x="642" y="250" font-size="13">1.00</text>
+<text x="24" y="304" font-size="12">Dot: full mean difference. Line: single-participant deletion range.</text>
+<text x="24" y="322" font-size="12">Synthetic reference only; no human-data inference or diagnostic validity.</text>
+</g>
+</svg>

@@ -16,7 +16,7 @@ A research-oriented project on physical activity and mental health, designed for
 | Statistical checks | [Permutation test](docs/verified-label-permutation.md) · [Conditional bootstrap](docs/verified-participant-bootstrap.md) · [Grouped full refit](docs/verified-refit-bootstrap.md) | Artificial data; descriptive uncertainty, not clinical validation |
 | Robustness | [Missingness and noise](docs/verified-model-robustness.md) | Validation-only synthetic stress tests |
 
-**Verified engineering checkpoint:** 233 tests passed on each of Windows 2025 and Ubuntu 24.04 in [locked CI run 48448362561](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48448362561) at PR head `9887cec05b3e68188d5bc67c596d76fc19c9bfb6`. This is a historical checkpoint, not a live test counter.
+**Verified engineering checkpoint:** 288 tests passed on each of Windows 2025 and Ubuntu 24.04 in [locked CI run 48664004345](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48664004345) at PR head `75b0b7e865c1581aedde25244467ba992b26145f`. This is a historical checkpoint, not a live test counter.
 
 ### Synthetic evaluation highlights
 
@@ -154,6 +154,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Integrated synthetic ML evidence](docs/comprehensive-synthetic-ml-report.md)
 - [Research evidence navigation](docs/research-evidence-index.md)
 - [Research readiness report](docs/research-readiness-report.md): verified engineering checkpoint and pending local scientific gates.
+- [Integrated synthetic statistical review](docs/synthetic-statistical-review.md): diagnosis screening, exact contrast, deletion sensitivity and multiplicity.
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity
