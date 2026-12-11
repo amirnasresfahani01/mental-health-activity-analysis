@@ -36,12 +36,12 @@ jobs:
           version: '0.13.13'
           enable-cache: false
       - name: Install exact managed Python
-        run: uv python install 3.12.14
+        run: uv python install 3.12.16
       - name: Verify and restore locked dependencies without cache
         run: |
           uv --version
           uv lock --check --no-cache
-          uv sync --locked --no-cache --python 3.12.14 --no-python-downloads
+          uv sync --locked --no-cache --python 3.12.16 --no-python-downloads
           uv pip check
       - name: Verify runtime and synthetic calculations
         run: |
