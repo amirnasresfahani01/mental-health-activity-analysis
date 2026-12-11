@@ -37,5 +37,7 @@ jobs:
           python -VV
           git --version
           git rev-parse HEAD
+      - name: Check tracked repository paths
+        run: python -B -m src.repository_guard
       - name: Run standard-library tests
         run: python -B -m unittest discover -s tests -v
