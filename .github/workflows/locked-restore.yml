@@ -57,5 +57,7 @@ jobs:
         run: uv run --no-sync python -B -m benchmarks.feature_benchmark --days 180 --repeats 3
       - name: Audit historical synthetic reproduction
         run: uv run --no-sync python -B -m examples.audit_synthetic_reproduction
+      - name: Verify integrated synthetic adjustment evidence
+        run: uv run --no-sync python -B -m src.synthetic_adjustment
       - name: Confirm no tracked files changed
         run: git diff --exit-code
