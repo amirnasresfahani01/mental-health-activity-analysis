@@ -7,6 +7,7 @@ from src.design_feasibility import assess_design
 
 
 def run_demo():
+    from src.design_collinearity import assess_collinearity
     from src.adjusted_regression import fit_hc3
     from src.influence_diagnostics import summarize_influence
 
@@ -34,6 +35,11 @@ def run_demo():
                 for f in fields}
     screen = assess_design(rows, membership=membership, policies=policies,
                            references={f: "A" for f in fields})
+    blocked = assess_design(rows, membership=membership, policies=policies,
+                            references={f: "A" for f in fields},
+                            minimum_per_shared_stratum=7)
+    if blocked["passes_screening"]:
+        raise ValueError("Expected blocked synthetic design")
     if not screen["passes_screening"]:
         raise ValueError("Synthetic design failed feasibility screen")
     complete = [r for r in rows if all(r[f] in policies[f].allowed for f in fields)]
@@ -46,15 +52,21 @@ def run_demo():
 
     x = [[1, int(membership[r["number"]] == "condition"),
           int(r["age"] == "B"), int(r["gender"] == "B")] for r in complete]
-    y = [outcomes[r["number"]] for r in complete]
     if len(x) != sum(screen["complete_cases"].values()):
         raise ValueError("Complete-case design does not match screening")
+    numerical = assess_collinearity(x)
+    if numerical.numerical_rank != len(x[0]) - 1:
+        raise ValueError("Synthetic numerical design failed rank screen")
+    y = [outcomes[r["number"]] for r in complete]
     fit = fit_hc3(x, y)
     influence = summarize_influence(x, y)
     return {
         "data_kind": "synthetic_only",
         "coefficient_order": ["intercept", "condition", "age_B", "gender_B"],
         "screen": screen,
+        "blocked_screen": blocked,
+        "collinearity": asdict(numerical),
+        "publication_authorized_for_human_data": False,
         "unadjusted_all": contrast(rows),
         "unadjusted_complete_cases": contrast(complete),
         "adjusted": asdict(fit),
