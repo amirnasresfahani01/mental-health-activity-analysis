@@ -15,6 +15,7 @@ This index separates verified engineering demonstrations from exploratory human-
 | How can the experiments be reproduced? | [Integrated report](comprehensive-synthetic-ml-report.md) · [Setup](../README.md#initial-setup) | Locked environment and source CI references |
 | Is the project ready for human-data adjusted analysis? | [Readiness report](research-readiness-report.md) · [Local gates](local-scientific-readiness.md) | Engineering verified; human-data gates pending |
 | How are small-sample diagnostics combined? | [Integrated synthetic statistical review](synthetic-statistical-review.md) | Artificial cohort; no clinical inference |
+| What is the engineering release scope? | [Release candidate](engineering-release-candidate.md) | Historical verified baseline; release and scientific gates pending |
 | Where are figures collected? | [Visual gallery](visual-gallery.md) | Reviewed technical artifacts |
 
 Human recordings, participant-level derivatives and private audit logs must remain in approved local storage. Do not treat successful CI or synthetic experiments as evidence of clinical utility. Independent scientific review, adjusted analysis and external validation remain pending.
