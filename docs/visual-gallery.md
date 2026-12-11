@@ -99,3 +99,9 @@ See the [reviewed report](verified-seed-sensitivity.md) for all ten seeds and bo
 ## Integrated synthetic ML evidence
 
 [Comprehensive evidence summary](comprehensive-synthetic-ml-report.md) and [grouped full-refit bootstrap](verified-refit-bootstrap.md). Artificial data only.
+
+## Integrated synthetic statistical review
+
+![Synthetic contrast sensitivity and multiplicity](assets/synthetic-statistical-review.svg)
+
+[Reproduction and limitations](synthetic-statistical-review.md). Six fabricated participants, three fixed features, exact partition counts and aggregate deletion ranges. The figure is checked against the computed output in CI. No human-data results.
