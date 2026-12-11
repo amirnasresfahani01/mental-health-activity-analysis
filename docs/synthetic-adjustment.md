@@ -18,3 +18,14 @@ intervals. Its purpose is integration testing, not scientific inference.
 Real metadata coding, eligibility, missingness, overlap, inference choices
 and disclosure review remain prerequisites. Do not interpret the artificial
 contrast as a causal or clinical result.
+
+## Integrated pre-fit and covariance checks
+
+The same fixed artificial fixture now reports standardized condition number
+and VIF before outcome fitting, and the full HC3 coefficient covariance.
+The fixture has 37 invented records, 36 complete cases, and 32 residual
+degrees of freedom. Its predictor VIF reference is 1.125, 1.125, 1.0.
+A separate screen on the same metadata with minimum shared-stratum support
+of seven fails; it is reported as a screen only. The numerical rank check
+also stops fitting if it fails. No VIF cutoff is chosen. These are engineering
+checks, not a local human-data approval or a frozen inference plan.
