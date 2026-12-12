@@ -23,6 +23,8 @@ These are historical source-run observations, not live counters.
 
 PR 72 upgraded CPython to 3.12.16. PR 73 added the [locked dependency audit](dependency-security.md). [CI run 48900894864](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48900894864), exact head `1a935da9c28eb37c790042558e42c09e1af4942a`, verified 314 tests per OS and 13 historical synthetic snapshot comparisons per OS, with maximum difference 5.551115123125783e-17. The live OSV query returned no advisory matches for the four locked PyPI packages at that time. This is not a security guarantee.
 
+See the [engineering completion report](final-engineering-report.md) for the later PR 74 evidence and remaining gates.
+
 ## Engineering scope
 
 - [Data provenance](../data/README.md) and local-only archive handling.
