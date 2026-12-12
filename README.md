@@ -16,7 +16,7 @@ A research-oriented project on physical activity and mental health, designed for
 | Statistical checks | [Permutation test](docs/verified-label-permutation.md) · [Conditional bootstrap](docs/verified-participant-bootstrap.md) · [Grouped full refit](docs/verified-refit-bootstrap.md) | Artificial data; descriptive uncertainty, not clinical validation |
 | Robustness | [Missingness and noise](docs/verified-model-robustness.md) | Validation-only synthetic stress tests |
 
-**Verified engineering checkpoint:** 314 tests passed on each of Windows 2025 and Ubuntu 24.04 in [locked CI run 48900894864](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48900894864) at PR 73 head `1a935da9c28eb37c790042558e42c09e1af4942a`. Seven synthetic experiments matched 13 reference snapshots per OS. This is a historical checkpoint, not a live test counter.
+**Verified engineering checkpoint:** 316 tests passed on each of Windows 2025 and Ubuntu 24.04 in [locked CI run 48902114376](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48902114376) at PR 74 head `49d4bfc3c0efcc38c0c692df5d3c9f03a4f1c082`. Seven synthetic experiments matched 13 reference snapshots per OS. This is a historical checkpoint, not a live test counter.
 
 ### Synthetic evaluation highlights
 
@@ -157,6 +157,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Integrated synthetic statistical review](docs/synthetic-statistical-review.md): diagnosis screening, exact contrast, deletion sensitivity and multiplicity.
 - [Engineering release candidate](docs/engineering-release-candidate.md): scope, verified baseline and outstanding gates.
 - [Dependency security audit](docs/dependency-security.md): exact locked PyPI versions checked against OSV.
+- [Engineering completion report](docs/final-engineering-report.md): verified release-candidate evidence and outstanding gates.
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity
