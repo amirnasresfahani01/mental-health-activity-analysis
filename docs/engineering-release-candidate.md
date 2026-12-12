@@ -19,6 +19,10 @@ merged as `ac482b4ba4812c441f2ef7f0b47ea7614a3d8615`.
 
 These are historical source-run observations, not live counters.
 
+## Updated engineering evidence
+
+PR 72 upgraded CPython to 3.12.16. PR 73 added the [locked dependency audit](dependency-security.md). [CI run 48900894864](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/48900894864), exact head `1a935da9c28eb37c790042558e42c09e1af4942a`, verified 314 tests per OS and 13 historical synthetic snapshot comparisons per OS, with maximum difference 5.551115123125783e-17. The live OSV query returned no advisory matches for the four locked PyPI packages at that time. This is not a security guarantee.
+
 ## Engineering scope
 
 - [Data provenance](../data/README.md) and local-only archive handling.
@@ -37,8 +41,9 @@ These are historical source-run observations, not live counters.
 From the repository root in an isolated locked environment:
 
     uv lock --check
-    uv sync --locked --python 3.12.14 --no-python-downloads
+    uv sync --locked --python 3.12.16 --no-python-downloads
     uv pip check
+    uv run --no-sync python -B -m examples.audit_locked_dependencies
     python -B -m src.repository_guard
     uv run --no-sync python -B -m unittest discover -s tests -v
     uv run --no-sync python -B -m examples.audit_synthetic_reproduction
@@ -54,9 +59,7 @@ Independent review, permission verification, codebook review, design freeze,
 approved local execution and disclosure review are required before new
 human-data results. No diagnosis or causal claims are supported.
 
-The path guard does not inspect contents or history. Complete content review,
-history and dependency vulnerability audit, independent visual review and
-local restoration remain outstanding. No software licence is selected.
+The path guard does not inspect contents or history. Complete content review, historical file content review, broader supply-chain audit, independent visual review and local restoration remain outstanding. The version-specific PyPI advisory check is implemented; its scope is limited. No software licence is selected.
 A package release, version tag and manuscript publication are not authorized
 by this document. Do not upload human recordings or private derivatives.
 Follow [NEXT_TASK](NEXT_TASK.md) rather than expanding synthetic features
