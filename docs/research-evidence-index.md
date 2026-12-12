@@ -17,6 +17,7 @@ This index separates verified engineering demonstrations from exploratory human-
 | How are small-sample diagnostics combined? | [Integrated synthetic statistical review](synthetic-statistical-review.md) | Artificial cohort; no clinical inference |
 | What is the engineering release scope? | [Release candidate](engineering-release-candidate.md) | Historical verified baseline; release and scientific gates pending |
 | How are locked dependencies checked? | [Dependency security](dependency-security.md) | Version-specific OSV query; not a security guarantee |
+| What closes the engineering work package? | [Engineering completion report](final-engineering-report.md) | Verified candidate; open privacy and scientific gates |
 | Where are figures collected? | [Visual gallery](visual-gallery.md) | Reviewed technical artifacts |
 
 Human recordings, participant-level derivatives and private audit logs must remain in approved local storage. Do not treat successful CI or synthetic experiments as evidence of clinical utility. Independent scientific review, adjusted analysis and external validation remain pending.
