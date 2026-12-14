@@ -1,0 +1,663 @@
+{
+  "classification": "verified_fabricated_feasibility",
+  "source_head": "15ce486abcb87db24e0774036c15ac129908dfae",
+  "run_id": 49423447937,
+  "job_ids": {
+    "windows": 152129547961,
+    "ubuntu": 152129548409
+  },
+  "windows": {
+    "classification": "fabricated_feasibility_demo",
+    "scenarios": {
+      "balanced": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 4,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": true,
+          "reasons": [],
+          "residual_df": 12,
+          "shared_strata_count": 4,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": true,
+        "publication_authorized": false,
+        "reasons": [],
+        "window_days": 2
+      },
+      "calendar_gap": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 0
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 0
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 4,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": true,
+          "reasons": [],
+          "residual_df": 12,
+          "shared_strata_count": 4,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": true,
+        "publication_authorized": false,
+        "reasons": [],
+        "window_days": 2
+      },
+      "missing_cohort": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 0,
+            "recordings": 8,
+            "relaxed_eligible": 0,
+            "seven_day_eligible": 0,
+            "window_eligible": 0
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": null,
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "missing_eligible_cohort"
+        ],
+        "window_days": 2
+      },
+      "missing_metadata": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 4,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 4,
+          "excluded_cases": {
+            "condition": 4,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 4,
+            "control": 4
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": false,
+          "reasons": [
+            "insufficient_complete_cases",
+            "incomplete_joint_overlap"
+          ],
+          "residual_df": 8,
+          "shared_strata_count": 2,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "insufficient_complete_cases",
+          "incomplete_joint_overlap"
+        ],
+        "window_days": 2
+      },
+      "no_overlap": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 3,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": false,
+          "reasons": [
+            "no_joint_overlap",
+            "rank_deficient_design"
+          ],
+          "residual_df": 13,
+          "shared_strata_count": 0,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "no_joint_overlap",
+          "rank_deficient_design"
+        ],
+        "window_days": 2
+      },
+      "rank_deficient": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 3,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": false,
+          "reasons": [
+            "rank_deficient_design"
+          ],
+          "residual_df": 13,
+          "shared_strata_count": 2,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "rank_deficient_design"
+        ],
+        "window_days": 2
+      },
+      "sparse": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 4,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "minimum_per_shared_stratum": 3,
+          "passes_screening": false,
+          "reasons": [
+            "sparse_shared_strata"
+          ],
+          "residual_df": 12,
+          "shared_strata_count": 4,
+          "sparse_shared_strata_count": 4
+        },
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "sparse_shared_strata"
+        ],
+        "window_days": 2
+      }
+    }
+  },
+  "ubuntu": {
+    "classification": "fabricated_feasibility_demo",
+    "scenarios": {
+      "balanced": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 4,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": true,
+          "reasons": [],
+          "residual_df": 12,
+          "shared_strata_count": 4,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": true,
+        "publication_authorized": false,
+        "reasons": [],
+        "window_days": 2
+      },
+      "calendar_gap": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 0
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 0
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 4,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": true,
+          "reasons": [],
+          "residual_df": 12,
+          "shared_strata_count": 4,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": true,
+        "publication_authorized": false,
+        "reasons": [],
+        "window_days": 2
+      },
+      "missing_cohort": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 0,
+            "recordings": 8,
+            "relaxed_eligible": 0,
+            "seven_day_eligible": 0,
+            "window_eligible": 0
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": null,
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "missing_eligible_cohort"
+        ],
+        "window_days": 2
+      },
+      "missing_metadata": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 4,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 4,
+          "excluded_cases": {
+            "condition": 4,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 4,
+            "control": 4
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": false,
+          "reasons": [
+            "insufficient_complete_cases",
+            "incomplete_joint_overlap"
+          ],
+          "residual_df": 8,
+          "shared_strata_count": 2,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "insufficient_complete_cases",
+          "incomplete_joint_overlap"
+        ],
+        "window_days": 2
+      },
+      "no_overlap": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 3,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": false,
+          "reasons": [
+            "no_joint_overlap",
+            "rank_deficient_design"
+          ],
+          "residual_df": 13,
+          "shared_strata_count": 0,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "no_joint_overlap",
+          "rank_deficient_design"
+        ],
+        "window_days": 2
+      },
+      "rank_deficient": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 3,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "minimum_per_shared_stratum": 2,
+          "passes_screening": false,
+          "reasons": [
+            "rank_deficient_design"
+          ],
+          "residual_df": 13,
+          "shared_strata_count": 2,
+          "sparse_shared_strata_count": 0
+        },
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "rank_deficient_design"
+        ],
+        "window_days": 2
+      },
+      "sparse": {
+        "classification": "private_linked_feasibility",
+        "coverage": {
+          "condition": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          },
+          "control": {
+            "primary_eligible": 8,
+            "recordings": 8,
+            "relaxed_eligible": 8,
+            "seven_day_eligible": 0,
+            "window_eligible": 8
+          }
+        },
+        "design": {
+          "classification": "private_design_feasibility",
+          "complete_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "design_columns": 4,
+          "design_rank": 4,
+          "excluded_cases": {
+            "condition": 0,
+            "control": 0
+          },
+          "jointly_supported_cases": {
+            "condition": 8,
+            "control": 8
+          },
+          "minimum_per_shared_stratum": 3,
+          "passes_screening": false,
+          "reasons": [
+            "sparse_shared_strata"
+          ],
+          "residual_df": 12,
+          "shared_strata_count": 4,
+          "sparse_shared_strata_count": 4
+        },
+        "passes_screening": false,
+        "publication_authorized": false,
+        "reasons": [
+          "sparse_shared_strata"
+        ],
+        "window_days": 2
+      }
+    }
+  }
+}

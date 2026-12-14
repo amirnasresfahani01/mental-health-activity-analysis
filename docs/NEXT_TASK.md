@@ -28,3 +28,5 @@ Use the [publisher metadata review](publisher-metadata-review.md) as a source-ba
 Follow the [local feasibility procedure](local-feasibility-procedure.md) for the ordered private review. Do not run outcome reproduction during feasibility; an approved outcome-blind local adapter and reviewer remain required.
 
 See the [scientific readiness checkpoint](scientific-readiness-checkpoint.md) for the next candidate adapter acceptance criteria. Validate on fabricated fixtures only until local authorization and independent review are established.
+
+The [local execution readiness report](local-execution-readiness.md) records fabricated validation of the candidate in-memory chain. Next review the source-to-projection boundary on invented fixtures; do not process human records until authorized.

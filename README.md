@@ -159,6 +159,7 @@ The example generates 24 synthetic recordings (60,480 minute observations), vali
 - [Dependency security audit](docs/dependency-security.md): exact locked PyPI versions checked against OSV.
 - [Engineering completion report](docs/final-engineering-report.md): verified release-candidate evidence and outstanding gates.
 - [Scientific readiness checkpoint](docs/scientific-readiness-checkpoint.md): completed planning and pending local gates.
+- [Local execution readiness](docs/local-execution-readiness.md): verified fabricated scenarios; local gates pending.
 - [Next task](docs/NEXT_TASK.md)
 
 ## Privacy and research integrity

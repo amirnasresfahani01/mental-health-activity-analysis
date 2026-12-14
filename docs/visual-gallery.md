@@ -105,3 +105,9 @@ See the [reviewed report](verified-seed-sensitivity.md) for all ten seeds and bo
 ![Synthetic contrast sensitivity and multiplicity](assets/synthetic-statistical-review.svg)
 
 [Reproduction and limitations](synthetic-statistical-review.md). Six fabricated participants, three fixed features, exact partition counts and aggregate deletion ranges. The figure is checked against the computed output in CI. No human-data results.
+
+## Verified fabricated linked feasibility
+
+![Fabricated screening and window eligibility](assets/verified-linked-feasibility.svg)
+
+[Verified results and limitations](local-execution-readiness.md). Seven fabricated scenarios; identical parsed outputs on both runners.
