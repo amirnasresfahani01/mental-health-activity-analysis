@@ -26,3 +26,5 @@ Review the [recording duration and coverage supplement](recording-duration-feasi
 Use the [publisher metadata review](publisher-metadata-review.md) as a source-based starting point; verify actual coding and applicability privately before passing G3.
 
 Follow the [local feasibility procedure](local-feasibility-procedure.md) for the ordered private review. Do not run outcome reproduction during feasibility; an approved outcome-blind local adapter and reviewer remain required.
+
+See the [scientific readiness checkpoint](scientific-readiness-checkpoint.md) for the next candidate adapter acceptance criteria. Validate on fabricated fixtures only until local authorization and independent review are established.
