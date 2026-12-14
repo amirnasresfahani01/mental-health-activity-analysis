@@ -24,3 +24,5 @@ Use the [local scientific readiness checklist](local-scientific-readiness.md) to
 Review the [recording duration and coverage supplement](recording-duration-feasibility.md) during outcome-blind feasibility. Preserve historical eligibility rules; no common-window length is selected or approved.
 
 Use the [publisher metadata review](publisher-metadata-review.md) as a source-based starting point; verify actual coding and applicability privately before passing G3.
+
+Follow the [local feasibility procedure](local-feasibility-procedure.md) for the ordered private review. Do not run outcome reproduction during feasibility; an approved outcome-blind local adapter and reviewer remain required.
