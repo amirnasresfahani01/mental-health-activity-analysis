@@ -21,6 +21,7 @@ This index separates verified engineering demonstrations from exploratory human-
 | What methods are already established in the literature? | [Targeted methods review](literature-methods-review.md) | Technical planning; not a systematic review or frozen protocol |
 | How should recording-duration bias be assessed? | [Duration feasibility supplement](recording-duration-feasibility.md) | Draft; common-window length and local evidence pending |
 | What does the publisher metadata describe? | [Publisher metadata review](publisher-metadata-review.md) | Published semantics; local coding and applicability pending |
+| How is local feasibility organized? | [Local feasibility procedure](local-feasibility-procedure.md) | Draft operational sequence; no gates certified |
 | Where are figures collected? | [Visual gallery](visual-gallery.md) | Reviewed technical artifacts |
 
 Human recordings, participant-level derivatives and private audit logs must remain in approved local storage. Do not treat successful CI or synthetic experiments as evidence of clinical utility. Independent scientific review, adjusted analysis and external validation remain pending.
