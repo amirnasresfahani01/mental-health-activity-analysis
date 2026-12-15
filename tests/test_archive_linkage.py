@@ -15,7 +15,11 @@ class ArchiveLinkageTests(unittest.TestCase):
             warnings.simplefilter("ignore", UserWarning)
             with ZipFile(buffer, "w") as archive:
                 for name in names:
-                    archive.writestr(name, "" if isinstance(name, str) and name.endswith("/") else "invented")
+                    # Windows ZIP writers normalize backslashes.
+                    archive.writestr(name.replace("\\", "~") if isinstance(name, str) else name,
+                                     "" if isinstance(name, str) and name.endswith("/") else "invented")
+        # Preserve the malformed name in both serialized ZIP headers.
+        buffer = BytesIO(buffer.getvalue().replace(b"condition~c.csv", b"condition\\c.csv"))
         with ZipFile(buffer) as archive:
             return link_archive(archive, root=root)
 
@@ -50,9 +54,10 @@ class ArchiveLinkageTests(unittest.TestCase):
         for name in ("../hidden.csv", "/secret.csv", "condition/nested/c.csv",
                      "condition/c.CSV", "control/CON.csv", "other.txt",
                      "condition\\c.csv", "condition/c..csv", "scores.csv/"):
-            with self.assertRaises(ArchiveError) as caught:
-                self.link(valid + [name])
-            self.assertNotIn(name, str(caught.exception))
+            with self.subTest(path=name):
+                with self.assertRaises(ArchiveError) as caught:
+                    self.link(valid + [name])
+                self.assertNotIn(name, str(caught.exception))
 
     def test_special_member_rejected(self):
         info = ZipInfo("condition/link.csv")
