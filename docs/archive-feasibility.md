@@ -14,7 +14,7 @@ each (46,080 minute rows), in two scenarios: balanced and calendar gap.
 The regression tests compare these results against the previously verified
 in-memory scenarios and exercise changed discarded values, invalid digest,
 missing metadata, a late malformed timestamp, and corrupted member CRC.
-These are expected test behaviors until CI results are reviewed.
+These six tests passed on Windows and Ubuntu in PR 89; see the [verified readiness report](archive-pipeline-readiness.md).
 
     uv run --no-sync python -B -m examples.synthetic_archive_feasibility
     uv run --no-sync python -B -m unittest discover -s tests -p test_archive_feasibility.py -v

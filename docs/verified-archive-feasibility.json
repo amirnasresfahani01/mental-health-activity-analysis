@@ -1,0 +1,192 @@
+{
+  "windows": {
+    "balanced": {
+      "classification": "private_linked_feasibility",
+      "coverage": {
+        "condition": {
+          "primary_eligible": 8,
+          "recordings": 8,
+          "relaxed_eligible": 8,
+          "seven_day_eligible": 0,
+          "window_eligible": 8
+        },
+        "control": {
+          "primary_eligible": 8,
+          "recordings": 8,
+          "relaxed_eligible": 8,
+          "seven_day_eligible": 0,
+          "window_eligible": 8
+        }
+      },
+      "design": {
+        "classification": "private_design_feasibility",
+        "complete_cases": {
+          "condition": 8,
+          "control": 8
+        },
+        "design_columns": 4,
+        "design_rank": 4,
+        "excluded_cases": {
+          "condition": 0,
+          "control": 0
+        },
+        "jointly_supported_cases": {
+          "condition": 8,
+          "control": 8
+        },
+        "minimum_per_shared_stratum": 2,
+        "passes_screening": true,
+        "reasons": [],
+        "residual_df": 12,
+        "shared_strata_count": 4,
+        "sparse_shared_strata_count": 0
+      },
+      "passes_screening": true,
+      "publication_authorized": false,
+      "reasons": [],
+      "window_days": 2
+    },
+    "calendar_gap": {
+      "classification": "private_linked_feasibility",
+      "coverage": {
+        "condition": {
+          "primary_eligible": 8,
+          "recordings": 8,
+          "relaxed_eligible": 8,
+          "seven_day_eligible": 0,
+          "window_eligible": 0
+        },
+        "control": {
+          "primary_eligible": 8,
+          "recordings": 8,
+          "relaxed_eligible": 8,
+          "seven_day_eligible": 0,
+          "window_eligible": 0
+        }
+      },
+      "design": {
+        "classification": "private_design_feasibility",
+        "complete_cases": {
+          "condition": 8,
+          "control": 8
+        },
+        "design_columns": 4,
+        "design_rank": 4,
+        "excluded_cases": {
+          "condition": 0,
+          "control": 0
+        },
+        "jointly_supported_cases": {
+          "condition": 8,
+          "control": 8
+        },
+        "minimum_per_shared_stratum": 2,
+        "passes_screening": true,
+        "reasons": [],
+        "residual_df": 12,
+        "shared_strata_count": 4,
+        "sparse_shared_strata_count": 0
+      },
+      "passes_screening": true,
+      "publication_authorized": false,
+      "reasons": [],
+      "window_days": 2
+    },
+    "classification": "fabricated_archive_demo"
+  },
+  "ubuntu": {
+    "balanced": {
+      "classification": "private_linked_feasibility",
+      "coverage": {
+        "condition": {
+          "primary_eligible": 8,
+          "recordings": 8,
+          "relaxed_eligible": 8,
+          "seven_day_eligible": 0,
+          "window_eligible": 8
+        },
+        "control": {
+          "primary_eligible": 8,
+          "recordings": 8,
+          "relaxed_eligible": 8,
+          "seven_day_eligible": 0,
+          "window_eligible": 8
+        }
+      },
+      "design": {
+        "classification": "private_design_feasibility",
+        "complete_cases": {
+          "condition": 8,
+          "control": 8
+        },
+        "design_columns": 4,
+        "design_rank": 4,
+        "excluded_cases": {
+          "condition": 0,
+          "control": 0
+        },
+        "jointly_supported_cases": {
+          "condition": 8,
+          "control": 8
+        },
+        "minimum_per_shared_stratum": 2,
+        "passes_screening": true,
+        "reasons": [],
+        "residual_df": 12,
+        "shared_strata_count": 4,
+        "sparse_shared_strata_count": 0
+      },
+      "passes_screening": true,
+      "publication_authorized": false,
+      "reasons": [],
+      "window_days": 2
+    },
+    "calendar_gap": {
+      "classification": "private_linked_feasibility",
+      "coverage": {
+        "condition": {
+          "primary_eligible": 8,
+          "recordings": 8,
+          "relaxed_eligible": 8,
+          "seven_day_eligible": 0,
+          "window_eligible": 0
+        },
+        "control": {
+          "primary_eligible": 8,
+          "recordings": 8,
+          "relaxed_eligible": 8,
+          "seven_day_eligible": 0,
+          "window_eligible": 0
+        }
+      },
+      "design": {
+        "classification": "private_design_feasibility",
+        "complete_cases": {
+          "condition": 8,
+          "control": 8
+        },
+        "design_columns": 4,
+        "design_rank": 4,
+        "excluded_cases": {
+          "condition": 0,
+          "control": 0
+        },
+        "jointly_supported_cases": {
+          "condition": 8,
+          "control": 8
+        },
+        "minimum_per_shared_stratum": 2,
+        "passes_screening": true,
+        "reasons": [],
+        "residual_df": 12,
+        "shared_strata_count": 4,
+        "sparse_shared_strata_count": 0
+      },
+      "passes_screening": true,
+      "publication_authorized": false,
+      "reasons": [],
+      "window_days": 2
+    },
+    "classification": "fabricated_archive_demo"
+  }
+}
