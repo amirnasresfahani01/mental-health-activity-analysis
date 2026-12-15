@@ -64,6 +64,8 @@ jobs:
         run: uv run --no-sync python -B -m src.synthetic_adjustment
       - name: Exercise fabricated linked feasibility scenarios
         run: uv run --no-sync python -B -m examples.synthetic_linked_feasibility
+      - name: Exercise end-to-end fabricated ZIP
+        run: uv run --no-sync python -B -m examples.synthetic_archive_feasibility
       - name: Audit locked PyPI dependencies against OSV
         if: matrix.os == 'ubuntu-24.04'
         run: uv run --no-sync python -B -m examples.audit_locked_dependencies
