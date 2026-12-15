@@ -29,4 +29,4 @@ Follow the [local feasibility procedure](local-feasibility-procedure.md) for the
 
 See the [scientific readiness checkpoint](scientific-readiness-checkpoint.md) for the next candidate adapter acceptance criteria. Validate on fabricated fixtures only until local authorization and independent review are established.
 
-The [local execution readiness report](local-execution-readiness.md) records fabricated validation of the candidate in-memory chain. Next review the source-to-projection boundary on invented fixtures; do not process human records until authorized.
+The [archive pipeline readiness report](archive-pipeline-readiness.md) closes the planned fabricated source-adapter package. Next resolve G1 privately: verified usage terms, provenance, approved storage, authorized access and independent reviewer. Do not process human records until authorized. Do not continue adding engineering work without a demonstrated need.
