@@ -24,6 +24,7 @@ This index separates verified engineering demonstrations from exploratory human-
 | How is local feasibility organized? | [Local feasibility procedure](local-feasibility-procedure.md) | Draft operational sequence; no gates certified |
 | What is the current scientific handoff? | [Scientific readiness checkpoint](scientific-readiness-checkpoint.md) | Planning complete; all eight human-data gates pending |
 | Has the candidate feasibility chain been tested? | [Verified fabricated scenarios](local-execution-readiness.md) | Seven scenarios; no local human-data authorization |
+| Has the full ZIP-to-feasibility chain been verified? | [Archive pipeline readiness](archive-pipeline-readiness.md) | Two fabricated scenarios; all scientific gates pending |
 | Where are figures collected? | [Visual gallery](visual-gallery.md) | Reviewed technical artifacts |
 
 Human recordings, participant-level derivatives and private audit logs must remain in approved local storage. Do not treat successful CI or synthetic experiments as evidence of clinical utility. Independent scientific review, adjusted analysis and external validation remain pending.
