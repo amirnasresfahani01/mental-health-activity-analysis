@@ -1,6 +1,6 @@
 # Mental Health & Activity Data Analysis
 
-[Download the PDF](docs/project-report.pdf) · [Interactive report](docs/dashboard.html) (download and open locally)
+[Project reports PDF, page 4](https://github.com/amirnasresfahani01/amirnasresfahani01/blob/830c853755ef2872515bf064f180cc2c79707fd7/docs/project-reports.pdf) · [Interactive report](https://github.com/amirnasresfahani01/amirnasresfahani01/blob/830c853755ef2872515bf064f180cc2c79707fd7/docs/report-4.html) (download and open locally)
 
 How does average wrist activity differ between the two Depresjon cohorts? The analysis gives each participant equal weight.
 
