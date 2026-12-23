@@ -1,14 +1,21 @@
 import unittest
+import numpy as np
 from src.dashboard_ml_uncertainty import intervals
 
-class TestUncertainty(unittest.TestCase):
+class TestIntervals(unittest.TestCase):
+    def setUp(self):
+        self.y = np.repeat([0,1], 12)
     def test_perfect(self):
-        r=intervals([0,0,1,1],[0,0,1,1])
-        self.assertEqual(r["auc"]["interval"],[1,1])
-        self.assertEqual(r["brier"]["interval"],[0,0])
-    def test_invalid(self):
-        for y,p in [([0,1],[0,1]),([0,0,1,1],[0,0,1,2]),([0,0],[0,0])]:
-            with self.assertRaises(ValueError): intervals(y,p)
+        r = intervals(self.y,self.y,100)
+        self.assertEqual(r['auc']['interval'],[1,1])
+        self.assertEqual(r['brier']['interval'],[0,0])
     def test_repeat(self):
-        y=[0,0,1,1]; p=[.1,.7,.4,.9]
-        self.assertEqual(intervals(y,p),intervals(y,p))
+        p = np.linspace(.1,.9,24)
+        self.assertEqual(intervals(self.y,p,100),intervals(self.y,p,100))
+    def test_invalid(self):
+        for p in (np.full(24,np.nan),np.full(24,2),np.ones(23)):
+            with self.assertRaises(ValueError): intervals(self.y,p,100)
+    def test_small(self):
+        with self.assertRaises(ValueError): intervals([0,1],[0,1],100)
+    def test_replicates(self):
+        with self.assertRaises(ValueError): intervals(self.y,self.y,99)
