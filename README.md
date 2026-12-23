@@ -1,5 +1,7 @@
 # Mental Health & Activity Data Analysis
 
+[Project reports PDF, page 4](https://github.com/amirnasresfahani01/amirnasresfahani01/blob/830c853755ef2872515bf064f180cc2c79707fd7/docs/project-reports.pdf) · [Interactive report](https://github.com/amirnasresfahani01/amirnasresfahani01/blob/830c853755ef2872515bf064f180cc2c79707fd7/docs/report-4.html) (download and open locally)
+
 How does average wrist activity differ between the two Depresjon cohorts? The analysis gives each participant equal weight.
 
 **Status: research prototype with an exploratory dataset report.** The Python pipeline validates streaming CSV records and builds participant-level summaries. Public examples and CI use synthetic recordings. See the [Depresjon aggregate report](docs/depresjon-aggregate-report.md) for the observed group comparison, sensitivity checks, and limitations.
