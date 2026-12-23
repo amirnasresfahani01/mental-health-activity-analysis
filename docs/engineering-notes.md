@@ -73,7 +73,7 @@ docs/           Research protocol and technical documentation
 results/        Reviewed, non-sensitive outputs
 ```
 
-The current environment is locked to CPython 3.12.16 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; initial fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The latest Codex Cloud configuration restoration remains unverified. The streaming baseline uses the standard library; independent reproduction and the synthetic regression prototypes use the locked NumPy and pandas environment.
+The current environment is locked to CPython 3.12.16 and tested with uv 0.13.13. The dependency manifest and `uv.lock` are versioned; initial fresh, cache-free installations and synthetic smoke tests passed on GitHub-hosted Windows 2025 and Ubuntu 24.04 at PR head `3163302` ([restore run](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/runs/47710054207)). Lockfile bytes matched the committed blob on both systems. The streaming baseline uses the standard library; independent reproduction and the synthetic regression prototypes use the locked NumPy and pandas environment.
 
 For setup commands, see [Initial setup](../README.md#initial-setup).
 

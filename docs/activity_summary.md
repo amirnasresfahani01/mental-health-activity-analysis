@@ -1,6 +1,6 @@
 # Streaming activity summary
 
-AI-assisted engineering prototype, synthetic inputs only.
+Engineering prototype, synthetic inputs only.
 
 The single-pass summary accepts an iterable of nonnegative integer activity counts and returns count, exact integer total, minimum, maximum, floating-point mean and zero count. Empty input, negative values, booleans, noninteger and missing values are rejected. Zero is observed activity, not missingness or validated sleep. The algorithm retains a fixed number of accumulators (integer storage grows with magnitude); time is linear in observations.
 
