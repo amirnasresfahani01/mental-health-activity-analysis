@@ -94,6 +94,6 @@ Cite this repository with [CITATION.cff](CITATION.cff) and the exact commit used
 
 The dataset is licensed CC BY-NC 4.0 with research and education conditions. A licence for the code has not been selected yet.
 
-The code, tests and documentation were produced with AI assistance under the maintainer's direction. Review the code and scientific claims before research use.
+Review the code and scientific claims before research use.
 
 **Maintainer:** [Amir Nasr Esfahani](https://github.com/amirnasresfahani01) · [Portfolio](https://amirnasresfahani01.github.io/amirnasresfahani01/) · [LinkedIn](https://www.linkedin.com/in/amirnasresfahani/)
