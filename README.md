@@ -1,10 +1,18 @@
 # Mental Health & Activity Data Analysis
 
-A research-oriented project on physical activity and mental health, designed for reproducible scientific analysis and scalable data engineering.
+How does average wrist activity differ between the two Depresjon cohorts? The analysis gives each participant equal weight.
 
 **Status: research prototype with an exploratory dataset report.** The Python pipeline validates streaming CSV records and builds participant-level summaries. Public examples and CI use synthetic recordings. See the [Depresjon aggregate report](docs/depresjon-aggregate-report.md) for the observed group comparison, sensitivity checks, and limitations.
 
 [![Repository checks](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml) [![Locked environment restore](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml)
+
+**Before any new human-data analysis**, review the [pending access and provenance checks](docs/NEXT_TASK.md). The published comparison is unadjusted. Adjusted and diagnosis-specific analyses remain proposals.
+
+[Observed results](docs/depresjon-aggregate-report.md) · [Synthetic demo](#run-the-synthetic-prototype) · [Figure gallery](docs/visual-gallery.md)
+
+[![55 participants   •   Activity counts per observed minute. Control  (32) 210.63, Depression*  (23) 166.09](docs/assets/cohort-summary.svg)](docs/depresjon-aggregate-report.md)
+
+The mixed depression cohort averaged 44.54 fewer counts per minute. The participant bootstrap 95% interval for the difference was −84.98 to −2.07. This descriptive comparison cannot establish cause or diagnose an individual.
 
 ## Research evidence at a glance
 
