@@ -3,7 +3,7 @@ import subprocess
 from pathlib import PurePosixPath
 
 ROOT_FILES = frozenset({".gitattributes", ".gitignore", ".python-version",
-                        "AGENTS.md", "CITATION.cff", "README.md",
+                        "CITATION.cff", "README.md",
                         "pyproject.toml", "uv.lock"})
 DOC_SUFFIXES = frozenset({".md", ".json", ".svg", ".png"})
 WORKFLOWS = frozenset({".github/workflows/repository-checks.yml",
