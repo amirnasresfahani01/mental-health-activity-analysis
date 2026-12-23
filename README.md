@@ -6,6 +6,8 @@ A research-oriented project on physical activity and mental health, designed for
 
 [![Repository checks](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/repository-checks.yml) [![Locked environment restore](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml/badge.svg)](https://github.com/amirnasresfahani01/mental-health-activity-analysis/actions/workflows/locked-restore.yml)
 
+**Before any new human-data analysis**, review the [pending access and provenance checks](docs/NEXT_TASK.md). The published comparison is unadjusted. Adjusted and diagnosis-specific analyses remain proposals.
+
 ## Research evidence at a glance
 
 | Track | Verified evidence | Scope |
