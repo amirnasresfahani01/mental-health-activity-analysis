@@ -1,0 +1,84 @@
+{
+  "data": "synthetic fixtures only",
+  "wearable_cohort": {
+    "participants": 12,
+    "eligible": 11,
+    "observed_minutes": 115260,
+    "expected_minutes": 120960,
+    "missing_minutes": 5700,
+    "coverage": 0.9528769841269841,
+    "mean_activity": 26.104971741221743
+  },
+  "teaching_contrast": {
+    "difference": 3.0,
+    "hedges_g": 0.49700668587879,
+    "interval": [
+      -0.5999999999999996,
+      6.549999999999999
+    ],
+    "replicates": 2000
+  },
+  "ml_benchmark": {
+    "artificial_ids": 120,
+    "folds": 5,
+    "bootstrap_replicates": 1000,
+    "metrics": [
+      {
+        "model": "Logistic regression",
+        "metric": "auc",
+        "estimate": 0.7436111111111111,
+        "lower": 0.646638888888889,
+        "upper": 0.8244583333333334
+      },
+      {
+        "model": "Logistic regression",
+        "metric": "ap",
+        "estimate": 0.771542851695092,
+        "lower": 0.6848531366377091,
+        "upper": 0.8471408441205265
+      },
+      {
+        "model": "Logistic regression",
+        "metric": "brier",
+        "estimate": 0.20551946216020242,
+        "lower": 0.1720691849628758,
+        "upper": 0.24557410098867594
+      },
+      {
+        "model": "Random forest",
+        "metric": "auc",
+        "estimate": 0.6763888888888889,
+        "lower": 0.5758263888888888,
+        "upper": 0.7647499999999999
+      },
+      {
+        "model": "Random forest",
+        "metric": "ap",
+        "estimate": 0.6473329656229054,
+        "lower": 0.5543695184429259,
+        "upper": 0.7633813165589135
+      },
+      {
+        "model": "Random forest",
+        "metric": "brier",
+        "estimate": 0.23640198941117208,
+        "lower": 0.2003006598452002,
+        "upper": 0.2774289042488928
+      }
+    ],
+    "importance": {
+      "Logistic regression": {
+        "activity level": 0.25222222222222224,
+        "amplitude": 0.0016666666666666468,
+        "variability": 0.004027777777777765,
+        "noise": -0.007916666666666683
+      },
+      "Random forest": {
+        "activity level": 0.19250000000000003,
+        "amplitude": 0.009861111111111107,
+        "variability": -0.01319444444444445,
+        "noise": 0.011944444444444435
+      }
+    }
+  }
+}
