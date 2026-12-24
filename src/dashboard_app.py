@@ -1,119 +1,195 @@
-"""Run from the repository root with Streamlit in a reviewed environment."""
+"""Synthetic research dashboard.
+
+Run from the repository root with the locked dashboard group:
+    uv run --no-sync python -m streamlit run src/dashboard_app.py
+"""
 import streamlit as st
-from src.dashboard_data import build_demo, select_views, overview, COHORTS
-from src.dashboard_figures import activity_figure, coverage_figure
+from sklearn.metrics import precision_recall_curve, roc_curve
 
-st.set_page_config(page_title='Wearable Activity Research Lab', layout='wide')
-st.title('Wearable Activity Research Lab')
-st.warning('SYNTHETIC DATA ONLY — fabricated patterns; not medical evidence, diagnosis, sleep or causal inference.')
+from src import dashboard_figures as figures
+from src.dashboard_data import COHORTS, build_demo, overview, select_views
+from src.dashboard_features import FEATURES, build_feature_demo, describe_features
+from src.dashboard_ml import NAMES, evaluate
+from src.dashboard_ml_panel import uncertainty_rows
+from src.dashboard_robustness import coverage_sweep, leave_one_out, outlier_stress
+from src.dashboard_statistics import bootstrap_fixture, compare
 
-@st.cache_data(show_spinner=False)
+LABELS = {field: label for field, label, _ in FEATURES}
+
+
+@st.cache_data(show_spinner="Generating the synthetic cohort")
 def demo():
     return build_demo()
 
-cohort = st.sidebar.selectbox('Synthetic cohort', ('All', *COHORTS))
-minimum = st.sidebar.slider('Minimum planned coverage (%)', 0, 100, 0)
-views = select_views(demo(), cohort, minimum/100)
-kpi = overview(views)
-a,b,c,d = st.columns(4)
-a.metric('Participants', kpi['participants'])
-b.metric('Complete-day eligible', kpi['eligible'])
-c.metric('Observed / planned', 'N/A' if kpi['coverage'] is None else f"{kpi['coverage']:.1%}")
-d.metric('Participant-weighted mean', 'N/A' if kpi['mean_activity'] is None else f"{kpi['mean_activity']:.2f}")
-st.caption('Mean uses equally weighted participants with ≥1 complete 1,440-minute day; coverage uses all scheduled minutes. Filters change the selected synthetic cohort.')
-if not views:
-    st.info('No synthetic participants meet these filters.')
-    st.stop()
-selected = st.selectbox('Synthetic participant', [v.identifier for v in views])
-view = next(v for v in views if v.identifier == selected)
-activity, quality, methods = st.tabs(['Activity timeline', 'Data quality', 'Methods & limitations'])
-with activity:
-    st.plotly_chart(activity_figure(view), width="stretch")
-    st.caption('Hourly means use observed minutes only, including incomplete days. Empty hours are gaps; observed zero is a value.')
-with quality:
-    st.plotly_chart(coverage_figure(view), width="stretch")
-    st.metric('Complete days', view.complete_days)
-    st.metric('Missing minutes', view.expected_minutes-view.observed_minutes)
-with methods:
-    st.markdown('Fixed artificial cohort and seed. No upload, external data connector, human record, or model prediction. Naive synthetic timestamps; real device clock, wear status and missingness mechanisms are unknown. No sleep inference.')
 
-# Phase 2: independent feature eligibility, no gap filling.
-from src.dashboard_features import build_feature_demo, describe_features, FEATURES
-
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner="Extracting features and checking them against the reference extractor")
 def feature_demo():
     return build_feature_demo()
 
-st.header('Rest–activity and temporal features')
-result = feature_demo()[selected]
-if result.complete_days != view.complete_days:
-    raise RuntimeError('Feature and overview coverage disagree')
-st.caption(f'Complete days: {result.complete_days}; longest contiguous run: {result.contiguous_complete_days}.')
-st.dataframe([{'Feature': c.label, 'Value': c.value, 'Status': c.status}
-              for c in describe_features(result)], hide_index=True)
-st.caption('M10/L5 use all complete days. Stability and ACF require two contiguous days; FFT requires three. No gap bridging. Clock-time patterns are not sleep or clinical measurements.')
 
-# Phase 3: separate actual demo cohort and teaching-only resampling fixture.
-from src.dashboard_statistics import compare, bootstrap_fixture
-import plotly.graph_objects as go
-st.header('Exploratory participant contrasts')
-feature = st.selectbox('Contrast feature', [f[0] for f in FEATURES])
-rows = [(v.identifier, v.cohort, getattr(feature_demo()[v.identifier], feature)) for v in views]
-contrast = compare(rows)
-st.write({'Pattern A (received, included, excluded)': contrast.counts[0], 'Pattern B (received, included, excluded)': contrast.counts[1], 'B minus A': contrast.difference, 'Hedges g': contrast.hedges_g})
-st.caption(contrast.reason)
-st.caption('Exploratory unadjusted contrasts, not clinical or causal evidence. Cohort filters may remove one group.')
-with st.expander('Separate synthetic bootstrap teaching example'):
-    teaching = compare(bootstrap_fixture())
-    lo, hi = teaching.interval
-    fig = go.Figure(go.Scatter(x=[teaching.difference], y=['B minus A'], mode='markers', error_x=dict(type='data', symmetric=False, array=[hi-teaching.difference], arrayminus=[teaching.difference-lo])))
-    fig.add_vline(x=0, line_dash='dash')
-    fig.update_layout(title='Artificial teaching fixture: 95% percentile interval', xaxis_title='Mean difference (arbitrary units)')
-    st.plotly_chart(fig, width="stretch")
-    st.caption('20 fabricated values per group; independent of the wearable demo. 2,000 resamples, seed 2026. Not an empirical finding.')
-
-# Phase 4: keep all original synthetic participants in coverage denominators.
-from src.dashboard_robustness import coverage_sweep, leave_one_out, outlier_stress
-st.header('Sensitivity and coverage imbalance')
-st.caption('Fixed full synthetic cohort; independent of sidebar filters. Coverage imbalance is not demographic fairness.')
-robust_rows = [(v.identifier, v.cohort, getattr(feature_demo()[v.identifier], feature), v.coverage) for v in demo()]
-sweep = coverage_sweep(robust_rows)
-st.dataframe([{'Minimum coverage': r.threshold, 'A eligible': r.counts[0][1], 'A received': r.counts[0][0], 'B eligible': r.counts[1][1], 'B received': r.counts[1][0], 'B minus A': r.difference, 'Change from baseline': r.delta} for r in sweep], hide_index=True)
-fig = go.Figure(go.Scatter(x=[r.threshold for r in sweep], y=[r.difference for r in sweep], mode='lines+markers', connectgaps=False))
-fig.update_layout(xaxis_title='Minimum planned coverage', yaxis_title='B minus A')
-st.plotly_chart(fig, width="stretch")
-plain_rows = [r[:3] for r in robust_rows]
-st.dataframe([{'Removed synthetic ID': i, 'Difference': d, 'Change': delta} for i,d,delta in leave_one_out(plain_rows)], hide_index=True)
-if feature == 'mean_activity':
-    stress, baseline = outlier_stress(plain_rows)
-    st.dataframe([{'Perturbed synthetic ID (5x)': i, 'Difference': d} for i,d in stress], hide_index=True)
-    st.caption('Artificial perturbation of one mean at a time; not a correction or a plausible device error model.')
-
-# Phase 5: independent artificial feature fixture, not wearable cohort predictions.
-from src.dashboard_ml import evaluate, NAMES
-from sklearn.metrics import roc_curve, precision_recall_curve
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner="Cross-validating the synthetic models")
 def ml_demo():
-    return evaluate()
-st.header('Synthetic machine learning benchmark')
-st.caption('Independent 120-row artificial feature fixture; not derived from wearable recordings. Five stratified folds, one row per artificial participant, no tuning or clinical inference.')
-y, results = ml_demo()
-st.dataframe([{'Model': name, 'ROC-AUC': r['auc'], 'Average precision': r['ap'], 'Brier score': r['brier']} for name,r in results.items()],hide_index=True)
-roc, pr, imp = go.Figure(), go.Figure(), go.Figure()
-for name,r in results.items():
-    fpr,tpr,_=roc_curve(y,r['probabilities']); precision,recall,_=precision_recall_curve(y,r['probabilities'])
-    roc.add_scatter(x=fpr,y=tpr,name=name); pr.add_scatter(x=recall,y=precision,name=name)
-    imp.add_scatter(x=r['importance'],y=NAMES,mode='markers',name=name)
-roc.update_layout(xaxis_title='False positive rate',yaxis_title='True positive rate')
-pr.update_layout(xaxis_title='Recall',yaxis_title='Precision')
-imp.update_layout(xaxis_title='Mean held-out ROC-AUC decrease')
-for fig in (roc,pr,imp): st.plotly_chart(fig,width="stretch")
+    labels, results = evaluate()
+    return labels, results, uncertainty_rows(labels, results)
 
-from src.dashboard_ml_panel import uncertainty_rows
-@st.cache_data(show_spinner=False)
-def ml_uncertainty():
-    labels, models = ml_demo()
-    return uncertainty_rows(labels, models)
-st.subheader('Conditional uncertainty of fixed OOF predictions')
-st.dataframe(ml_uncertainty(), hide_index=True)
-st.caption('1,000 stratified bootstrap replicates; seed 2026. Intervals condition on fixed out-of-fold predictions and do not capture retraining or external validation uncertainty.')
+
+def number(value, pattern="{:.2f}"):
+    return "N/A" if value is None else pattern.format(value)
+
+
+def show(figure):
+    st.plotly_chart(figure, width="stretch")
+
+
+def overview_tab(views):
+    kpi = overview(views)
+    for column, (label, value, note) in zip(st.columns(4), (
+            ("Participants", kpi["participants"], "Fabricated recordings that match the sidebar filters."),
+            ("With a complete day", kpi["eligible"], "At least one day with all 1,440 minutes observed."),
+            ("Observed / scheduled", number(kpi["coverage"], "{:.1%}"), "Share of all scheduled minutes, including absent days."),
+            ("Mean activity", number(kpi["mean_activity"]), "Complete days only; every eligible participant has equal weight."))):
+        column.metric(label, value, help=note, border=True)
+    left, right = st.columns(2)
+    with left:
+        show(figures.profile_figure(views))
+        st.caption("Uses observed minutes, including incomplete days, so it is a different quantity from the mean activity tile. "
+                   "The daytime gap between cohorts was built into the generator.")
+    with right:
+        show(figures.cohort_coverage_figure(views))
+        st.caption("Missing blocks were inserted on purpose. SYN-012 loses one hour every day, so it never has a complete day.")
+
+
+def participant_tab(views):
+    selected = st.selectbox("Synthetic participant", [v.identifier for v in views])
+    view = next(v for v in views if v.identifier == selected)
+    result = feature_demo()[selected]
+    if result.complete_days != view.complete_days:
+        raise RuntimeError("Feature and overview coverage disagree")
+    a, b, c, d = st.columns(4)
+    a.metric("Cohort", view.cohort, border=True)
+    b.metric("Complete days", view.complete_days, border=True)
+    c.metric("Longest complete run", f"{result.contiguous_complete_days} days", border=True)
+    d.metric("Missing minutes", f"{view.expected_minutes - view.observed_minutes:,}", border=True)
+    show(figures.activity_figure(view))
+    st.caption("Gaps are hours without observations. An observed zero is a value, not a gap, and does not mean sleep.")
+    left, right = st.columns(2)
+    with left:
+        show(figures.coverage_figure(view))
+    with right:
+        st.markdown("**Rest–activity and temporal features**")
+        st.dataframe([{"Feature": x.label, "Value": x.value, "Status": x.status} for x in describe_features(result)],
+                     hide_index=True, width="stretch")
+        st.caption("M10 and L5 use all complete days. Stability and autocorrelation need two contiguous complete days; "
+                   "the spectrum needs three. Gaps are never bridged.")
+
+
+def contrast_tab(views):
+    feature = st.selectbox("Feature", list(LABELS), format_func=LABELS.get, key="contrast_feature")
+    rows = [(v.identifier, v.cohort, getattr(feature_demo()[v.identifier], feature)) for v in views]
+    contrast = compare(rows)
+    a, b, c = st.columns(3)
+    a.metric("Difference, B minus A", number(contrast.difference, "{:.4g}"), border=True)
+    b.metric("Hedges' g", number(contrast.hedges_g), border=True)
+    c.metric("Included, A / B", f"{contrast.counts[0][1]} / {contrast.counts[1][1]}", border=True,
+             help="Participants with a defined value for this feature.")
+    if any(count[1] for count in contrast.counts):
+        show(figures.feature_figure(rows, LABELS[feature]))
+    st.info(contrast.reason)
+    st.caption("Exploratory and unadjusted. Any difference comes from the generator, not from people.")
+    st.subheader("How an interval looks with enough participants")
+    teaching = compare(bootstrap_fixture())
+    show(figures.interval_figure(teaching, "Teaching fixture: 95% participant bootstrap interval"))
+    st.caption(f"A separate fixture with 20 fabricated values per group and {teaching.replicates:,} resamples. "
+               "It is unrelated to the wearable cohort above.")
+
+
+def robustness_tab():
+    st.caption("These checks always use the full synthetic cohort and ignore the sidebar filters.")
+    feature = st.selectbox("Feature", list(LABELS), format_func=LABELS.get, key="robust_feature")
+    rows = [(v.identifier, v.cohort, getattr(feature_demo()[v.identifier], feature), v.coverage) for v in demo()]
+    plain = [row[:3] for row in rows]
+    sweep = coverage_sweep(rows)
+    influence = leave_one_out(plain)
+    left, right = st.columns(2)
+    with left:
+        show(figures.sensitivity_figure(sweep))
+        st.dataframe([{"Minimum coverage": f"{r.threshold:.0%}", "A kept": f"{r.counts[0][1]} of {r.counts[0][0]}",
+                       "B kept": f"{r.counts[1][1]} of {r.counts[1][0]}", "B minus A": r.difference,
+                       "Change": r.delta} for r in sweep], hide_index=True, width="stretch")
+    with right:
+        show(figures.influence_figure(influence, compare(plain).difference))
+        st.caption("A stable contrast does not prove that there is no selection bias. Coverage balance is not demographic fairness.")
+    if feature == "mean_activity":
+        stressed, _ = outlier_stress(plain)
+        with st.expander("Stress test: multiply one participant's mean by five"):
+            st.dataframe([{"Perturbed participant": i, "B minus A": d} for i, d in stressed],
+                         hide_index=True, width="stretch")
+            st.caption("An artificial perturbation, not a realistic device error model.")
+
+
+def model_tab():
+    labels, results, intervals = ml_demo()
+    st.info("This benchmark uses its own fixture of 120 artificial rows. It does not use the wearable cohort in the other tabs.")
+    show(figures.metric_interval_figure(intervals))
+    st.caption("Higher is better for ROC AUC and average precision; lower is better for the Brier score. "
+               "1,000 stratified resamples of fixed out-of-fold predictions. The intervals leave out retraining and "
+               "external-validation uncertainty, and they overlap, so no model is claimed to be better.")
+    curves = {}
+    for name, result in results.items():
+        fpr, tpr, _ = roc_curve(labels, result["probabilities"])
+        precision, recall, _ = precision_recall_curve(labels, result["probabilities"])
+        curves[name] = (fpr, tpr, recall, precision)
+    for column, figure in zip(st.columns(2), figures.curve_figures(curves, labels.mean())):
+        with column:
+            show(figure)
+    show(figures.importance_figure(results, NAMES))
+    st.caption("Measured on held-out folds. The generator gives “noise” no signal, so its importance should sit near zero.")
+    with st.expander("Metric table"):
+        st.dataframe([dict(row, Metric=figures.METRIC_LABELS[row["Metric"]]) for row in intervals],
+                     hide_index=True, width="stretch")
+
+
+def methods_tab():
+    st.markdown("""
+#### What this dashboard shows
+A tested pipeline for minute-level activity recordings: validation, participant-level features, group contrasts,
+robustness checks and leakage-safe model evaluation. Every number comes from a fixed random seed.
+
+#### Methods
+- **Unit of analysis.** The participant, not the minute. Minutes from one person are not independent.
+- **Coverage.** Measured against the full schedule, so absent days count as missing.
+- **Feature parity.** The fast single-pass extractor must match the reference extractor on every field before a value is shown.
+- **Intervals.** Percentile bootstrap over participants. No interval is shown with fewer than 10 eligible participants per group.
+- **Models.** Five stratified folds, one row per artificial ID. Imputation and scaling are fitted on training folds only. No tuning.
+
+#### Limits
+- All data are fabricated. Differences between cohorts were programmed in and say nothing about people.
+- Missingness is a fixed pattern, not a model of real device wear.
+- Nothing here supports diagnosis, screening, sleep scoring or causal claims.
+- The models have no external validation, calibration assessment or fairness assessment.
+""")
+
+
+def main():
+    st.set_page_config(page_title="Wearable Activity Research Lab", layout="wide")
+    st.title("Wearable Activity Research Lab")
+    st.markdown("Participant-level analysis of minute-by-minute activity, from data quality to model evaluation.")
+    st.warning("**Synthetic data only.** Every recording is fabricated. Nothing here is medical evidence or a diagnosis.")
+    st.sidebar.header("Cohort filters")
+    cohort = st.sidebar.selectbox("Synthetic cohort", ("All", *COHORTS))
+    minimum = st.sidebar.slider("Minimum scheduled coverage (%)", 0, 100, 0)
+    st.sidebar.caption("Filters apply to Overview, Participant and Group contrast.")
+    views = select_views(demo(), cohort, minimum / 100)
+    tabs = st.tabs(["Overview", "Participant", "Group contrast", "Robustness", "Model benchmark", "Methods and limits"])
+    for tab, render in zip(tabs[:3], (overview_tab, participant_tab, contrast_tab)):
+        with tab:
+            if views:
+                render(views)
+            else:
+                st.info("No synthetic participants meet these filters. Lower the minimum coverage.")
+    for tab, render in zip(tabs[3:], (robustness_tab, model_tab, methods_tab)):
+        with tab:
+            render()
+
+
+main()
