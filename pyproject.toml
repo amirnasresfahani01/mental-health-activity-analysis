@@ -9,5 +9,13 @@ dependencies = [
     "pandas",
 ]
 
+[dependency-groups]
+dashboard = [
+    "matplotlib",
+    "plotly",
+    "scikit-learn",
+    "streamlit",
+]
+
 [tool.uv]
 package = false
