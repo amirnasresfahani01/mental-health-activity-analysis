@@ -3,11 +3,13 @@ import subprocess
 from pathlib import PurePosixPath
 
 ROOT_FILES = frozenset({".gitattributes", ".gitignore", ".python-version",
-                        "CITATION.cff", "LICENSE", "README.md",
+                        "CITATION.cff", "Dockerfile", ".dockerignore",
+                        ".streamlit/config.toml", "LICENSE", "README.md",
                         "pyproject.toml", "uv.lock"})
 DOC_SUFFIXES = frozenset({".md", ".json", ".svg", ".png"})
 WORKFLOWS = frozenset({".github/workflows/repository-checks.yml",
-                       ".github/workflows/locked-restore.yml"})
+                       ".github/workflows/locked-restore.yml",
+                       ".github/workflows/dashboard-checks.yml"})
 
 
 def allowed_path(path):
