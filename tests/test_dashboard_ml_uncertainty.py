@@ -1,7 +1,13 @@
+import importlib.util
 import unittest
-import numpy as np
-from src.dashboard_ml_uncertainty import intervals
 
+HAS_DASHBOARD = importlib.util.find_spec("sklearn") is not None
+if HAS_DASHBOARD:
+    import numpy as np
+    from src.dashboard_ml_uncertainty import intervals
+
+
+@unittest.skipUnless(HAS_DASHBOARD, "requires the locked dashboard dependency group")
 class TestIntervals(unittest.TestCase):
     def setUp(self):
         self.y = np.repeat([0,1], 12)

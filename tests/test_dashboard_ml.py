@@ -1,6 +1,13 @@
+import importlib.util
 import unittest
-import numpy as np
-from src.dashboard_ml import fixture,evaluate
+
+HAS_DASHBOARD = importlib.util.find_spec("sklearn") is not None
+if HAS_DASHBOARD:
+    import numpy as np
+    from src.dashboard_ml import fixture,evaluate
+
+
+@unittest.skipUnless(HAS_DASHBOARD, "requires the locked dashboard dependency group")
 class TestML(unittest.TestCase):
     @classmethod
     def setUpClass(cls): cls.y,cls.results=evaluate()
