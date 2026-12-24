@@ -1,6 +1,6 @@
 # Exploratory between-group activity comparison
 
-AI-assisted engineering prototype, tested on synthetic recordings only. Not a validated or preregistered clinical analysis. The primary Depresjon archive, exact licence, device clock, nonwear protocol and participant linkage have not been independently verified. No human data has been acquired.
+Engineering prototype, tested on synthetic recordings only. Not a validated or preregistered clinical analysis. The primary Depresjon archive, exact licence, device clock, nonwear protocol and participant linkage have not been independently verified. No human data has been acquired.
 
 ## Estimand and independence
 

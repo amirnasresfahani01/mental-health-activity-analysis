@@ -1,5 +1,7 @@
 # Next task — Review covariates and diagnosis-specific feasibility
 
+The [archive pipeline readiness report](archive-pipeline-readiness.md) closes the planned fabricated source-adapter package. Next resolve G1 privately: verified usage terms, provenance, approved storage, authorized access and independent reviewer. Do not process human records until authorized. Do not continue adding engineering work without a demonstrated need.
+
 The published aggregate comparison has been reproduced independently using
 the same verified archive. See the [reproduction instructions](depresjon-aggregate-report.md#reproduce-the-aggregate-results).
 
@@ -28,5 +30,3 @@ Use the [publisher metadata review](publisher-metadata-review.md) as a source-ba
 Follow the [local feasibility procedure](local-feasibility-procedure.md) for the ordered private review. Do not run outcome reproduction during feasibility; an approved outcome-blind local adapter and reviewer remain required.
 
 See the [scientific readiness checkpoint](scientific-readiness-checkpoint.md) for the next candidate adapter acceptance criteria. Validate on fabricated fixtures only until local authorization and independent review are established.
-
-The [archive pipeline readiness report](archive-pipeline-readiness.md) closes the planned fabricated source-adapter package. Next resolve G1 privately: verified usage terms, provenance, approved storage, authorized access and independent reviewer. Do not process human records until authorized. Do not continue adding engineering work without a demonstrated need.

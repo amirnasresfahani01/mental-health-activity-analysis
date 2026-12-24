@@ -22,7 +22,7 @@ IGNORED = (
     "models/model.joblib", ".vscode/settings.json",
 )
 ALLOWED = (
-    "README.md", "AGENTS.md", "docs/NEXT_TASK.md", "data/README.md",
+    "README.md", "docs/NEXT_TASK.md", "data/README.md",
     "data/.gitkeep", ".env.example", ".python-version", "pyproject.toml",
     "uv.lock", "src/pipeline.py", "tests/test_gitignore.py",
 )

@@ -5,5 +5,38 @@ authors:
   - family-names: "Nasr Esfahani"
     given-names: "Amir"
 type: software
+license: MIT
 repository-code: "https://github.com/amirnasresfahani01/mental-health-activity-analysis"
 url: "https://github.com/amirnasresfahani01/mental-health-activity-analysis"
+abstract: >-
+  Participant-level analysis of minute-level wrist actigraphy from the public
+  Depresjon dataset, with streaming validation, bootstrap uncertainty and an
+  independent reproduction. Exploratory and unadjusted; not a diagnostic tool.
+keywords:
+  - actigraphy
+  - depression
+  - digital mental health
+  - wearable data
+  - reproducible research
+references:
+  - type: conference-paper
+    title: "Depresjon: A Motor Activity Database of Depression Episodes in Unipolar and Bipolar Patients"
+    doi: 10.1145/3204949.3208125
+    year: 2018
+    authors:
+      - family-names: "Garcia-Ceja"
+        given-names: "E."
+      - family-names: "Riegler"
+        given-names: "M."
+      - family-names: "Jakobsen"
+        given-names: "P."
+      - family-names: "Torresen"
+        given-names: "J."
+      - family-names: "Nordgreen"
+        given-names: "T."
+      - family-names: "Oedegaard"
+        given-names: "K. J."
+      - family-names: "Fasmer"
+        given-names: "O. B."
+    conference:
+      name: "Proceedings of the 9th ACM Multimedia Systems Conference"

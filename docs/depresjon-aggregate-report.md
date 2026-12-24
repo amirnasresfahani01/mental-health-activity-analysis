@@ -80,7 +80,7 @@ The condition cohort includes depressive episodes from unipolar and bipolar
 groups. The reported contrast combines them. It does not estimate a
 bipolar-specific effect, establish causation, or evaluate a diagnostic tool.
 
-## Sources and disclosure
+## Sources
 
 - [Depresjon dataset on Zenodo](https://doi.org/10.5281/zenodo.1219550) and
   [publisher documentation](https://datasets.simula.no/depresjon/).
@@ -89,5 +89,4 @@ bipolar-specific effect, establish causation, or evaluate a diagnostic tool.
   [ACM dataset paper](https://doi.org/10.1145/3204949.3208125).
 
 The source dataset is licensed CC BY-NC 4.0 with research and educational
-use conditions. This report includes cohort-level summaries. Code and report
-preparation were AI-assisted under the maintainer’s direction.
+use conditions. This report includes cohort-level summaries.
