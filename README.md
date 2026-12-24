@@ -92,7 +92,7 @@ Cite this repository with [CITATION.cff](CITATION.cff) and the exact commit used
 
 > Garcia-Ceja, E., Riegler, M., Jakobsen, P., Torresen, J., Nordgreen, T., Oedegaard, K. J., & Fasmer, O. B. (2018). Depresjon: A Motor Activity Database of Depression Episodes in Unipolar and Bipolar Patients. *Proceedings of the 9th ACM Multimedia Systems Conference*. https://doi.org/10.1145/3204949.3208125
 
-The dataset is licensed CC BY-NC 4.0 with research and education conditions. A licence for the code has not been selected yet.
+The dataset is licensed CC BY-NC 4.0 with research and education conditions. The code in this repository is under the [MIT licence](LICENSE), which does not cover the dataset.
 
 Review the code and scientific claims before research use.
 
