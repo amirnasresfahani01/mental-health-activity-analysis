@@ -25,6 +25,7 @@ This index separates verified engineering demonstrations from exploratory human-
 | What is the current scientific handoff? | [Scientific readiness checkpoint](scientific-readiness-checkpoint.md) | Planning complete; all eight human-data gates pending |
 | Has the candidate feasibility chain been tested? | [Verified fabricated scenarios](local-execution-readiness.md) | Seven scenarios; no local human-data authorization |
 | Has the full ZIP-to-feasibility chain been verified? | [Archive pipeline readiness](archive-pipeline-readiness.md) | Two fabricated scenarios; all scientific gates pending |
+| Is there an interactive demonstration? | [Dashboard guide](dashboard.md) · [Metrics](verified-dashboard-benchmark.json) | Synthetic fixtures only; local or Docker |
 | Where are figures collected? | [Visual gallery](visual-gallery.md) | Reviewed technical artifacts |
 
 Human recordings, participant-level derivatives and private audit logs must remain in approved local storage. Do not treat successful CI or synthetic experiments as evidence of clinical utility. Independent scientific review, adjusted analysis and external validation remain pending.

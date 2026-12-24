@@ -44,9 +44,16 @@ The analysis rules were recorded before the group outcomes were computed. See th
 | [Group comparison](docs/depresjon-aggregate-report.md) | Human recordings | An exploratory, unadjusted difference between cohorts |
 | [Classifier evaluation](docs/comprehensive-synthetic-ml-report.md) | 80 generated vectors | Testing the evaluation code: ROC AUC 0.613, permutation p = 0.07 |
 | [Missingness and noise tests](docs/verified-model-robustness.md) | Generated | How the pipeline behaves when inputs degrade |
+| [Dashboard](docs/dashboard.md) | Generated | Showing the full workflow, from data quality to model evaluation |
 | [Feature benchmark](docs/verified-feature-scaling.md) | Generated | Up to 5.29× faster extraction with identical output |
 
 The synthetic results say nothing about people. They test the software before it is used on human data.
+
+## Interactive dashboard
+
+[![Dashboard overview with cohort totals, average day and coverage heatmap](docs/assets/dashboard-overview.png)](docs/dashboard.md)
+
+A Streamlit app walks through the pipeline on a synthetic cohort: coverage, participant features, group contrasts, robustness checks and a model benchmark with uncertainty. See the [dashboard guide](docs/dashboard.md) to run it locally or in Docker.
 
 ## Run the synthetic prototype
 
