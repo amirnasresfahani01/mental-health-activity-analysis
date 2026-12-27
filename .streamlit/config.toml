@@ -1,0 +1,12 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+headless = true
+fileWatcherType = "none"
+
+[theme]
+primaryColor = "#257de0"
